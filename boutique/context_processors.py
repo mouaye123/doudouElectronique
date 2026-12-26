@@ -35,7 +35,6 @@ def _valeurs_config(params):
         'pays': params.pays,
         'adresse': params.adresse,
         'horaires': params.horaires,
-        'mention_catalogue': params.mention_catalogue,
         'pied_site_texte': params.pied_site_texte,
         'produits_par_page': params.produits_par_page,
         'message_whatsapp_general': params.message_whatsapp_general,

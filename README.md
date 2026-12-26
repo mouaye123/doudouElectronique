@@ -131,10 +131,11 @@ doudou/
   tri, pagination et état vide. En desktop, les listes déroulantes et cases à cocher
   soumettent le formulaire automatiquement ; sur mobile, le panneau de filtres
   s’ouvre et le bouton « Voir les résultats » applique les filtres.
-- **Fiche produit** (`/produit/<slug>/`) : galerie (image principale + images annexes),
-  badges, prix barré/remise, caractéristiques, garantie, modèles compatibles,
-  produits similaires, quantité avec total indicatif, lien WhatsApp pré-rempli,
-  données structurées JSON-LD. Un produit non publié renvoie une 404.
+- **Fiche produit** (`/produit/<slug>/`) : galerie multi-photos (4 photos et plus
+  par article dans l’administration), badges, prix barré/remise, caractéristiques,
+  garantie, modèles compatibles, produits similaires, quantité avec total indicatif,
+  lien WhatsApp pré-rempli, données structurées JSON-LD. Un produit non publié renvoie
+  une 404.
 - **Services** (`/services/`) : cartes de services + formulaire de demande de dépannage
   enregistré en base (`DemandeDepannage`) avec lien de confirmation WhatsApp.
 - **Contact** (`/contact/`) : coordonnées + formulaire de message enregistré en base
@@ -154,13 +155,15 @@ doudou/
 
 ### Données et uploads
 
-- Les images produit peuvent être envoyées dans l’administration (`image_principale`,
-  rangées dans `media/produits/`). À défaut, `image_secours` (chemin relatif à `static/`),
-  `images_annexes` et l’illustration de la catégorie prennent le relais.
+- Chaque produit possède une **galerie photos** (`PhotoProduit`, 4 emplacements
+  d’ajout minimum dans l’administration) : les fichiers sont rangés dans
+  `media/produits/` et la première photo sert d’image principale. À défaut,
+  `image_principale`, `image_secours`, `images_annexes` et l’illustration de la
+  catégorie prennent le relais.
 - `caracteristiques`, `modeles_compatibles` et `images_annexes` sont stockés en JSON
   et saisis dans l’administration une ligne par élément.
-- `ParametresBoutique` centralise nom, coordonnées, messages WhatsApp, mentions,
-  réseaux sociaux et nombre de produits par page.
+- `ParametresBoutique` centralise nom, coordonnées, messages WhatsApp, réseaux
+  sociaux et nombre de produits par page.
 - Les montants sont formatés en FCFA avec séparateur de milliers (espace par défaut),
   en français.
 

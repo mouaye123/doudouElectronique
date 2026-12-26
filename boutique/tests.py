@@ -1,11 +1,13 @@
 """Tests du projet Doudou Électronique."""
 
 import json
+import tempfile
 from io import StringIO
 from urllib.parse import unquote
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import Client, TestCase
@@ -13,7 +15,8 @@ from django.urls import reverse
 
 from .forms import DemandeDepannageForm, MessageContactForm, ProduitForm
 from .models import (
-    Categorie, DemandeDepannage, Marque, MessageContact, ParametresBoutique, Produit, Service,
+    Categorie, DemandeDepannage, Marque, MessageContact, ParametresBoutique,
+    PhotoProduit, Produit, Service,
 )
 from .utils import (
     formater_prix, lien_whatsapp_contact, lien_whatsapp_demande, lien_whatsapp_general,
@@ -188,6 +191,25 @@ class ModelesEtUtilsTests(DonneesBoutiqueMixin, TestCase):
         self.assertIn('https://exemple.com/photo.jpg', self.pc_hp.galerie_urls)
         # L'image principale n'est pas dupliquée.
         self.assertEqual(self.pc_hp.galerie_urls.count('/static/img/products/portable-01.jpg'), 1)
+
+    def test_galerie_plusieurs_photos_produit(self):
+        self.assertEqual(self.pc_hp.galerie_urls[0], '/static/img/products/portable-01.jpg')
+        for numero in range(1, 5):
+            PhotoProduit.objects.create(
+                produit=self.pc_hp,
+                image=f'produits/hp-250-g9-photo-{numero}.jpg',
+            )
+        galerie = self.pc_hp.galerie_urls
+        self.assertEqual(galerie[:4], [
+            '/media/produits/hp-250-g9-photo-1.jpg',
+            '/media/produits/hp-250-g9-photo-2.jpg',
+            '/media/produits/hp-250-g9-photo-3.jpg',
+            '/media/produits/hp-250-g9-photo-4.jpg',
+        ])
+        self.assertEqual(self.pc_hp.image_url, '/media/produits/hp-250-g9-photo-1.jpg')
+        self.assertIn('/static/img/products/portable-detail.svg', galerie)
+        # L'ancienne image de secours n'est plus affichée quand des photos existent.
+        self.assertNotIn('/static/img/products/portable-01.jpg', galerie)
 
     def test_categorie_image_par_defaut_et_url(self):
         self.assertEqual(self.ordinateurs.image_url, '/static/img/products/portable-03.jpg')
@@ -473,6 +495,24 @@ class PagesPubliquesTests(DonneesBoutiqueMixin, TestCase):
         self.assertNotIn('/produit/hp-masque/', contenu)
         self.assertIn('/catalogue/', contenu)
 
+    def test_mentions_provisoires_supprimees(self):
+        for url in ('/', '/catalogue/', self.pc_hp.get_absolute_url()):
+            reponse = self.client.get(url)
+            self.assertEqual(reponse.status_code, 200)
+            self.assertNotContains(reponse, 'Catalogue provisoire')
+            self.assertNotContains(reponse, 'Les conditions de garantie sont à confirmer')
+        # Les mentions ne sont plus exposées aux gabarits.
+        reponse = self.client.get('/')
+        self.assertNotIn('mention_catalogue', reponse.context)
+
+    def test_entete_affiche_le_logo_d_sans_texte(self):
+        reponse = self.client.get('/')
+        contenu = reponse.content.decode('utf-8')
+        entete = contenu.split('<header', 1)[1].split('</header>', 1)[0]
+        self.assertIn('logo-d.png', entete)
+        self.assertNotIn('marque__texte', entete)
+        self.assertNotIn('Doudou Électronique</span>', entete)
+
     def test_administration_url_secrete(self):
         self.assertEqual(self.client.get('/admin/').status_code, 404)
         reponse = self.client.get('/admin-secret-2024/')
@@ -649,6 +689,10 @@ class AdministrationTests(DonneesBoutiqueMixin, TestCase):
         self.assertEqual(reponse.status_code, 200)
         self.assertContains(reponse, 'Processeur : Intel Core i5')
         self.assertContains(reponse, 'img/products/portable-detail.svg')
+        self.assertContains(reponse, 'Galerie photos')
+        for index in range(4):
+            self.assertContains(reponse, f'name="photos-{index}-image"')
+        self.assertContains(reponse, 'name="photos-TOTAL_FORMS"')
 
         donnees = {
             'categorie': self.ordinateurs.pk, 'marque': self.hp.pk, 'nom': 'HP 250 G9',
@@ -657,12 +701,53 @@ class AdministrationTests(DonneesBoutiqueMixin, TestCase):
             'stock': 4, 'image_secours': 'img/products/portable-01.jpg',
             'caracteristiques': 'Processeur : Intel Core i5', 'modeles_compatibles': '',
             'images_annexes': '', 'ordre_affichage': 0,
+            'photos-TOTAL_FORMS': '0', 'photos-INITIAL_FORMS': '0',
+            'photos-MIN_NUM_FORMS': '0', 'photos-MAX_NUM_FORMS': '1000',
         }
         reponse = self.client.post(url, donnees)
         self.assertEqual(reponse.status_code, 200)
         self.assertContains(reponse, 'Le prix barré doit être supérieur au prix affiché.')
         self.pc_hp.refresh_from_db()
         self.assertEqual(self.pc_hp.prix_barre, 425000)
+
+    def test_admin_ajout_de_quatre_photos_produit(self):
+        self.assertTrue(self.client.login(username='gerant', password='Gérant2024!'))
+        url = f'/admin-secret-2024/boutique/produit/{self.pc_hp.pk}/change/'
+        gif = (
+            b'GIF89a\x01\x00\x01\x00\x80\x00\x00\x00\x00\x00'
+            b'\xff\xff\xff!\xf9\x04\x01\x00\x00\x00\x00,\x00\x00'
+            b'\x00\x00\x01\x00\x01\x00\x00\x02\x02D\x01\x00;'
+        )
+        donnees = {
+            'categorie': self.ordinateurs.pk, 'marque': self.hp.pk, 'nom': 'HP 250 G9',
+            'slug': 'hp-250-g9', 'description': 'Portable neuf 15,6 pouces.',
+            'prix': 385000, 'prix_barre': 425000, 'etat': 'neuf', 'garantie_mois': 12,
+            'stock': 4, 'image_secours': 'img/products/portable-01.jpg',
+            'caracteristiques': 'Processeur : Intel Core i5', 'modeles_compatibles': '',
+            'images_annexes': '', 'ordre_affichage': 0, 'vedette': 'on', 'publie': 'on',
+            'photos-TOTAL_FORMS': '4', 'photos-INITIAL_FORMS': '0',
+            'photos-MIN_NUM_FORMS': '0', 'photos-MAX_NUM_FORMS': '1000',
+        }
+        for index in range(4):
+            donnees[f'photos-{index}-id'] = ''
+            donnees[f'photos-{index}-produit'] = str(self.pc_hp.pk)
+            donnees[f'photos-{index}-image'] = SimpleUploadedFile(
+                f'hp-250-g9-face-{index + 1}.gif', gif, content_type='image/gif',
+            )
+        with tempfile.TemporaryDirectory() as media_root, self.settings(MEDIA_ROOT=media_root):
+            reponse = self.client.post(url, donnees)
+            self.assertEqual(reponse.status_code, 302)
+            self.assertEqual(self.pc_hp.photos.count(), 4)
+            self.assertEqual(self.pc_hp.image_url, '/media/produits/hp-250-g9-face-1.gif')
+            self.assertEqual(self.pc_hp.galerie_urls[:4], [
+                '/media/produits/hp-250-g9-face-1.gif',
+                '/media/produits/hp-250-g9-face-2.gif',
+                '/media/produits/hp-250-g9-face-3.gif',
+                '/media/produits/hp-250-g9-face-4.gif',
+            ])
+            self.assertTrue(self.pc_hp.photos.first().image.storage.exists(
+                self.pc_hp.photos.first().image.name
+            ))
 
     def test_admin_non_accessible_sans_connexion(self):
         reponse = self.client.get('/admin-secret-2024/boutique/produit/')

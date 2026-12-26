@@ -421,6 +421,14 @@ button {
   border-radius: 14px;
 }
 
+/* Logo « D » fourni par la boutique : fond blanc fondu dans l'en-tête, sans nom écrit. */
+.marque__logo--entete {
+  width: auto;
+  height: 52px;
+  border-radius: 0;
+  object-fit: contain;
+}
+
 .marque__texte {
   display: flex;
   flex-direction: column;
@@ -767,29 +775,6 @@ body.menu-ouvert .voile-menu {
 
 .surtitre--clair::before {
   background: var(--dtech-violet-200);
-}
-
-.mention-catalogue {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  margin-top: 22px;
-  padding: 12px 14px;
-  border: 1px solid var(--dtech-border);
-  border-radius: var(--dtech-radius-sm);
-  background: var(--dtech-white);
-  color: var(--dtech-muted);
-  font-family: var(--dtech-font-title);
-  font-size: 0.74rem;
-  font-weight: 500;
-  line-height: 1.55;
-}
-
-.mention-catalogue > [data-icone] {
-  width: 17px;
-  height: 17px;
-  margin-top: 1px;
-  color: var(--dtech-violet);
 }
 
 /* -------------------------------- Accueil --------------------------------- */
@@ -2903,6 +2888,44 @@ body.menu-ouvert .voile-menu {
   color: var(--dtech-violet-200);
 }
 
+/* Sur mobile, le pied de page est centré sur une seule colonne. */
+@media (max-width: 639px) {
+  .pied-site__grille {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .pied-site__colonne {
+    width: 100%;
+  }
+
+  .marque--pied {
+    justify-content: center;
+  }
+
+  .pied-site__signature,
+  .pied-site__texte {
+    margin-inline: auto;
+  }
+
+  .pied-site__liste {
+    justify-items: center;
+  }
+
+  .pied-site__liste--contact li {
+    justify-content: center;
+    align-items: center;
+  }
+
+  .pied-site__icone {
+    margin-top: 0;
+  }
+
+  .pied-site__bas {
+    text-align: center;
+  }
+}
+
 /* ------------------------------- Responsive ------------------------------- */
 @media (min-width: 540px) {
   .formulaire__grille--deux {
@@ -3176,6 +3199,10 @@ body.menu-ouvert .voile-menu {
 
   .bouton-menu {
     display: none;
+  }
+
+  .marque__logo--entete {
+    height: 58px;
   }
 
   .hero__inner {

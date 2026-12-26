@@ -105,12 +105,14 @@ def accueil(request):
     produits_vedettes = list(
         Produit.objects.filter(publie=True, stock__gt=0, vedette=True)
         .select_related('categorie', 'marque')
+        .prefetch_related('photos')
         .order_by('ordre_affichage', 'nom')[:6]
     )
     if not produits_vedettes:
         produits_vedettes = list(
             Produit.objects.filter(publie=True, stock__gt=0)
             .select_related('categorie', 'marque')
+            .prefetch_related('photos')
             .order_by('-date_creation', 'nom')[:6]
         )
     services = list(
@@ -126,7 +128,6 @@ def accueil(request):
         'categories': categories,
         'produits_vedettes': produits_vedettes,
         'services': services,
-        'mention_catalogue': config.mention_catalogue,
     })
 
 
@@ -136,6 +137,7 @@ def catalogue(request):
     produits_qs = (
         Produit.objects.filter(publie=True)
         .select_related('categorie', 'marque')
+        .prefetch_related('photos')
         .annotate(
             modeles_texte=Cast('modeles_compatibles', TextField()),
             caracteristiques_texte=Cast('caracteristiques', TextField()),
@@ -389,7 +391,7 @@ def produit(request, slug):
     """Fiche détaillée d'un produit publié."""
     config = ParametresBoutique.get_instance()
     produit_obj = get_object_or_404(
-        Produit.objects.select_related('categorie', 'marque'),
+        Produit.objects.select_related('categorie', 'marque').prefetch_related('photos'),
         slug=slug, publie=True,
     )
     # Permet au context processor de surligner la bonne catégorie dans le menu.
@@ -399,6 +401,7 @@ def produit(request, slug):
         Produit.objects.filter(categorie=produit_obj.categorie, publie=True)
         .exclude(pk=produit_obj.pk)
         .select_related('categorie', 'marque')
+        .prefetch_related('photos')
         .annotate(
             priorite_marque=Case(
                 When(marque_id=produit_obj.marque_id, then=Value(0)),

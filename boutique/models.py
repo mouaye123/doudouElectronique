@@ -212,7 +212,11 @@ class Produit(models.Model):
 
     @property
     def image_url(self):
-        """Image principale : upload si présent, sinon image statique de secours."""
+        """Image principale : première photo de la galerie, sinon image de secours."""
+        if self.pk:
+            for photo in self.photos.all():
+                if photo.image:
+                    return photo.image.url
         if self.image_principale:
             return self.image_principale.url
         if self.image_secours:
@@ -224,8 +228,16 @@ class Produit(models.Model):
 
     @property
     def galerie_urls(self):
-        """Toutes les images de la galerie (principale puis annexes, sans doublon)."""
-        images = [self.image_url]
+        """Toutes les photos de la galerie (galerie, principale puis annexes, sans doublon)."""
+        images = []
+        if self.pk:
+            for photo in self.photos.all():
+                if photo.image and photo.image.url not in images:
+                    images.append(photo.image.url)
+        if self.image_principale and self.image_principale.url not in images:
+            images.append(self.image_principale.url)
+        if not images:
+            images.append(self.image_url)
         for chemin in self.images_annexes or []:
             if not isinstance(chemin, str) or not chemin.strip():
                 continue
@@ -248,6 +260,27 @@ class Produit(models.Model):
         if len(self.description) <= 155:
             return self.description
         return self.description[:152].rstrip() + '…'
+
+
+class PhotoProduit(models.Model):
+    """Photo supplémentaire de la galerie d'un produit (plusieurs photos par article)."""
+
+    produit = models.ForeignKey(
+        Produit, on_delete=models.CASCADE,
+        verbose_name=_('produit'), related_name='photos',
+    )
+    image = models.ImageField(_('photo'), upload_to=chemin_upload_produit)
+    legende = models.CharField(_('légende'), max_length=150, blank=True)
+    ordre = models.PositiveSmallIntegerField(_('ordre d’affichage'), default=0)
+    date_ajout = models.DateTimeField(_('date d’ajout'), auto_now_add=True)
+
+    class Meta:
+        verbose_name = _('photo du produit')
+        verbose_name_plural = _('photos du produit')
+        ordering = ['ordre', 'id']
+
+    def __str__(self):
+        return self.legende or f'Photo du produit {self.produit_id}'
 
 
 class Service(models.Model):
@@ -327,12 +360,6 @@ class ParametresBoutique(models.Model):
         default=(
             "Bonjour Doudou Électronique, j'ai besoin d'un dépannage informatique. "
             "Pouvez-vous me conseiller ?"
-        ),
-    )
-    mention_catalogue = models.CharField(
-        _('mention catalogue'), max_length=250,
-        default=(
-            'Catalogue provisoire : prix, stocks et références à confirmer avec la boutique.'
         ),
     )
     pied_site_texte = models.CharField(

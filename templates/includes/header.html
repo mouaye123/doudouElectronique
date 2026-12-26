@@ -1,12 +1,8 @@
 {% load static ui %}
 <header class="entete-site" id="entete-site">
   <div class="entete-site__inner de-conteneur">
-    <a class="marque" href="{% url 'accueil' %}" aria-label="{{ config_boutique.nom }} — Accueil">
-      <img class="marque__logo" src="{% static 'img/logo.svg' %}" alt="" width="44" height="44" decoding="async">
-      <span class="marque__texte" aria-hidden="true">
-        <span class="marque__nom">{{ config_boutique.nom_court }}</span>
-        <span class="marque__sous">{{ config_boutique.nom_suite }}</span>
-      </span>
+    <a class="marque marque--entete" href="{% url 'accueil' %}" aria-label="{{ config_boutique.nom }} — Accueil">
+      <img class="marque__logo marque__logo--entete" src="{% static 'img/logo-d.png' %}" alt="" width="436" height="348" decoding="async">
     </a>
 
     <nav class="navigation-principale" aria-label="Navigation principale">

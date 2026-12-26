@@ -3,11 +3,12 @@
 from django.contrib import admin
 from django.shortcuts import redirect
 from django.urls import reverse
+from django.utils.html import format_html
 
 from .forms import ParametresBoutiqueForm, ProduitForm, ServiceForm
 from .models import (
     Categorie, DemandeDepannage, Marque, MessageContact,
-    ParametresBoutique, Produit, Service,
+    ParametresBoutique, PhotoProduit, Produit, Service,
 )
 
 admin.site.site_header = 'Administration Doudou Électronique'
@@ -34,9 +35,35 @@ class MarqueAdmin(admin.ModelAdmin):
     ordering = ['nom']
 
 
+class PhotoProduitInline(admin.TabularInline):
+    """Galerie photos du produit : au moins 4 emplacements d'ajout."""
+
+    model = PhotoProduit
+    verbose_name = 'Photo du produit'
+    verbose_name_plural = 'Galerie photos — ajoutez au moins 4 photos pour montrer le produit sous plusieurs angles'
+    fields = ('apercu', 'image')
+    readonly_fields = ('apercu',)
+    extra = 4
+
+    @admin.display(description='Aperçu')
+    def apercu(self, obj):
+        if obj and obj.pk and obj.image:
+            return format_html(
+                '<img src="{}" alt="" style="width:84px;height:84px;object-fit:cover;border-radius:8px;">',
+                obj.image.url,
+            )
+        return '—'
+
+    def get_extra(self, request, obj=None, **kwargs):
+        """Affiche toujours assez d'emplacements pour atteindre 4 photos, puis permet d'en ajouter d'autres."""
+        existantes = obj.photos.count() if obj and obj.pk else 0
+        return max(1, 4 - existantes)
+
+
 @admin.register(Produit)
 class ProduitAdmin(admin.ModelAdmin):
     form = ProduitForm
+    inlines = [PhotoProduitInline]
     list_display = ['nom', 'marque', 'categorie', 'etat', 'stock', 'prix', 'vedette', 'publie']
     list_filter = ['categorie', 'marque', 'etat', 'vedette', 'publie']
     list_select_related = ['categorie', 'marque']
@@ -64,8 +91,13 @@ class ProduitAdmin(admin.ModelAdmin):
         ('Caractéristiques et compatibilité', {
             'fields': ('caracteristiques', 'modeles_compatibles'),
         }),
-        ('Images', {
+        ('Images de secours (facultatif)', {
             'fields': ('image_principale', 'image_secours', 'images_annexes'),
+            'classes': ('collapse',),
+            'description': (
+                'Les photos ajoutées dans la « Galerie photos » ci-dessous sont prioritaires. '
+                'Ces champs servent d’anciennes images ou d’image de secours.'
+            ),
         }),
         ('Dates', {
             'fields': ('date_creation', 'date_modification'),
@@ -124,7 +156,7 @@ class ParametresBoutiqueAdmin(admin.ModelAdmin):
         }),
         ('Affichage et devise', {
             'fields': (
-                'devise', 'separateur_milliers', 'mention_catalogue',
+                'devise', 'separateur_milliers',
                 'produits_par_page', 'reseaux_sociaux',
             ),
         }),
