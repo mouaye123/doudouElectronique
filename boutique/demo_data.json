@@ -1,0 +1,525 @@
+{
+  "produits": [
+    {
+      "id": "ord-001",
+      "nom": "HP 250 G9 — 15,6 pouces",
+      "slug": "hp-250-g9",
+      "categorie": "ordinateurs",
+      "marque": "HP",
+      "description": "Portable neuf 15,6 pouces, Intel Core i5, 8 Go de RAM, SSD 512 Go, Windows 11.",
+      "caracteristiques": [
+        "Processeur : Intel Core i5-1235U (10 cœurs)",
+        "Mémoire : 8 Go DDR4",
+        "Stockage : SSD NVMe 512 Go",
+        "Écran : 15,6 pouces Full HD (1920 × 1080)",
+        "Système : Windows 11 Professionnel installé",
+        "Connectique : HDMI, USB-A, USB-C, Wi-Fi, Bluetooth"
+      ],
+      "prix": 385000,
+      "prix_barre": 425000,
+      "etat": "neuf",
+      "garantie_mois": 12,
+      "stock": 4,
+      "image_principale": "static/img/products/portable-01.jpg",
+      "images": [
+        "static/img/products/portable-01.jpg",
+        "static/img/products/portable-detail.svg"
+      ],
+      "modeles_compatibles": [],
+      "vedette": true
+    },
+    {
+      "id": "ord-002",
+      "nom": "Dell Latitude 5410 — 14 pouces",
+      "slug": "dell-latitude-5410",
+      "categorie": "ordinateurs",
+      "marque": "Dell",
+      "description": "Portable reconditionné 14 pouces, léger et robuste.",
+      "caracteristiques": [
+        "Processeur : Intel Core i5-10310U",
+        "Mémoire : 16 Go DDR4",
+        "Stockage : SSD NVMe 512 Go",
+        "Écran : 14 pouces Full HD (1920 × 1080)",
+        "Système : Windows 11 Professionnel installé",
+        "Connectique : HDMI, USB-A, USB-C, Ethernet, Wi-Fi"
+      ],
+      "prix": 245000,
+      "prix_barre": 285000,
+      "etat": "reconditionne",
+      "garantie_mois": 6,
+      "stock": 2,
+      "image_principale": "static/img/products/portable-02.jpg",
+      "images": [
+        "static/img/products/portable-02.jpg",
+        "static/img/products/portable-detail.svg"
+      ],
+      "modeles_compatibles": [],
+      "vedette": true
+    },
+    {
+      "id": "ord-003",
+      "nom": "Lenovo ThinkPad T14 Gen 2 — 14 pouces",
+      "slug": "lenovo-thinkpad-t14-gen-2",
+      "categorie": "ordinateurs",
+      "marque": "Lenovo",
+      "description": "Portable reconditionné 14 pouces pour les professionnels.",
+      "caracteristiques": [
+        "Processeur : Intel Core i5-1145G7",
+        "Mémoire : 16 Go DDR4",
+        "Stockage : SSD NVMe 512 Go",
+        "Écran : 14 pouces Full HD (1920 × 1080)",
+        "Système : Windows 11 Professionnel installé",
+        "Connectique : HDMI, USB-A, USB-C, Ethernet, Wi-Fi"
+      ],
+      "prix": 315000,
+      "prix_barre": null,
+      "etat": "reconditionne",
+      "garantie_mois": 6,
+      "stock": 3,
+      "image_principale": "static/img/products/portable-03.jpg",
+      "images": [
+        "static/img/products/portable-03.jpg",
+        "static/img/products/portable-detail.svg"
+      ],
+      "modeles_compatibles": [],
+      "vedette": false
+    },
+    {
+      "id": "ord-004",
+      "nom": "HP EliteBook 840 G6 — 14 pouces",
+      "slug": "hp-elitebook-840-g6",
+      "categorie": "ordinateurs",
+      "marque": "HP",
+      "description": "Ultraportable reconditionné 14 pouces, fin et léger.",
+      "caracteristiques": [
+        "Processeur : Intel Core i5-8365U",
+        "Mémoire : 8 Go DDR4",
+        "Stockage : SSD NVMe 256 Go",
+        "Écran : 14 pouces Full HD (1920 × 1080)",
+        "Système : Windows 11 Professionnel installé",
+        "Connectique : HDMI, USB-A, USB-C, Ethernet, Wi-Fi"
+      ],
+      "prix": 215000,
+      "prix_barre": 249000,
+      "etat": "reconditionne",
+      "garantie_mois": 6,
+      "stock": 1,
+      "image_principale": "static/img/products/portable-04.jpg",
+      "images": [
+        "static/img/products/portable-04.jpg",
+        "static/img/products/portable-detail.svg"
+      ],
+      "modeles_compatibles": [],
+      "vedette": true
+    },
+    {
+      "id": "ord-005",
+      "nom": "HP ProBook 450 G8 — 15,6 pouces",
+      "slug": "hp-probook-450-g8",
+      "categorie": "ordinateurs",
+      "marque": "HP",
+      "description": "Portable d’occasion révisé, écran 15,6 pouces.",
+      "caracteristiques": [
+        "Processeur : Intel Core i5-1135G7",
+        "Mémoire : 8 Go DDR4",
+        "Stockage : SSD NVMe 256 Go",
+        "Écran : 15,6 pouces Full HD (1920 × 1080)",
+        "Système : Windows 11 Professionnel installé",
+        "Connectique : HDMI, USB-A, USB-C, Ethernet, Wi-Fi"
+      ],
+      "prix": 235000,
+      "prix_barre": 265000,
+      "etat": "occasion",
+      "garantie_mois": 3,
+      "stock": 0,
+      "image_principale": "static/img/products/portable-04.jpg",
+      "images": [
+        "static/img/products/portable-04.jpg",
+        "static/img/products/portable-detail.svg"
+      ],
+      "modeles_compatibles": [],
+      "vedette": false
+    },
+    {
+      "id": "bat-001",
+      "nom": "Batterie HP 250 G7 / 255 G7",
+      "slug": "batterie-hp-250-g7",
+      "categorie": "batteries",
+      "marque": "HP",
+      "description": "Batterie de remplacement 41 Wh pour HP 250 G7, 255 G7 et modèles HP 15 associés.",
+      "caracteristiques": [
+        "Type : batterie Lithium-ion rechargeable",
+        "Tension : 11,1 V",
+        "Capacité : 41 Wh",
+        "Cellules : 3 cellules",
+        "Connectique : 3 broches",
+        "Compatibilité : voir la liste des modèles ci-dessous"
+      ],
+      "prix": 25000,
+      "prix_barre": 30000,
+      "etat": "neuf",
+      "garantie_mois": 3,
+      "stock": 6,
+      "image_principale": "static/img/products/batterie-hp.svg",
+      "images": [
+        "static/img/products/batterie-hp.svg",
+        "static/img/products/batterie-detail.svg"
+      ],
+      "modeles_compatibles": [
+        "HP 250 G7",
+        "HP 255 G7",
+        "HP 256 G7",
+        "HP 15-da000",
+        "HP 15-db000"
+      ],
+      "vedette": true
+    },
+    {
+      "id": "bat-002",
+      "nom": "Batterie Dell Latitude 5410 / 5510",
+      "slug": "batterie-dell-latitude-5410",
+      "categorie": "batteries",
+      "marque": "Dell",
+      "description": "Batterie de remplacement 51 Wh pour Dell Latitude 5410, 5510, 5411 et 5511.",
+      "caracteristiques": [
+        "Type : batterie Lithium-ion rechargeable",
+        "Tension : 11,4 V",
+        "Capacité : 51 Wh",
+        "Cellules : 3 cellules",
+        "Connectique : connecteur d’origine Dell",
+        "Compatibilité : voir la liste des modèles ci-dessous"
+      ],
+      "prix": 32000,
+      "prix_barre": null,
+      "etat": "neuf",
+      "garantie_mois": 3,
+      "stock": 3,
+      "image_principale": "static/img/products/batterie-dell.svg",
+      "images": [
+        "static/img/products/batterie-dell.svg",
+        "static/img/products/batterie-detail.svg"
+      ],
+      "modeles_compatibles": [
+        "Dell Latitude 5410",
+        "Dell Latitude 5510",
+        "Dell Latitude 5411",
+        "Dell Latitude 5511"
+      ],
+      "vedette": false
+    },
+    {
+      "id": "bat-003",
+      "nom": "Batterie Lenovo ThinkPad T14 / T15",
+      "slug": "batterie-lenovo-thinkpad-t14",
+      "categorie": "batteries",
+      "marque": "Lenovo",
+      "description": "Batterie interne 51 Wh pour Lenovo ThinkPad T14, T15 et P14s.",
+      "caracteristiques": [
+        "Type : batterie Lithium-ion rechargeable",
+        "Tension : 11,55 V",
+        "Capacité : 51 Wh",
+        "Cellules : 3 cellules",
+        "Connectique : nappe interne d’origine",
+        "Compatibilité : voir la liste des modèles ci-dessous"
+      ],
+      "prix": 35000,
+      "prix_barre": 39000,
+      "etat": "neuf",
+      "garantie_mois": 3,
+      "stock": 2,
+      "image_principale": "static/img/products/batterie-lenovo.svg",
+      "images": [
+        "static/img/products/batterie-lenovo.svg",
+        "static/img/products/batterie-detail.svg"
+      ],
+      "modeles_compatibles": [
+        "Lenovo ThinkPad T14 Gen 1",
+        "Lenovo ThinkPad T14 Gen 2",
+        "Lenovo ThinkPad T15",
+        "Lenovo ThinkPad P14s"
+      ],
+      "vedette": true
+    },
+    {
+      "id": "bat-004",
+      "nom": "Batterie Apple MacBook Air / Pro 13 pouces",
+      "slug": "batterie-apple-macbook-13",
+      "categorie": "batteries",
+      "marque": "Apple",
+      "description": "Batterie 49,9 Wh pour MacBook Air et MacBook Pro 13 pouces de 2018 à 2020.",
+      "caracteristiques": [
+        "Type : batterie Lithium-ion rechargeable",
+        "Tension : 11,4 V",
+        "Capacité : 49,9 Wh",
+        "Cellules : 6 cellules",
+        "Connectique : nappe interne",
+        "Compatibilité : voir la liste des modèles ci-dessous"
+      ],
+      "prix": 38000,
+      "prix_barre": 45000,
+      "etat": "neuf",
+      "garantie_mois": 3,
+      "stock": 0,
+      "image_principale": "static/img/products/batterie-apple.svg",
+      "images": [
+        "static/img/products/batterie-apple.svg",
+        "static/img/products/batterie-detail.svg"
+      ],
+      "modeles_compatibles": [
+        "MacBook Air 13 pouces (2018-2020)",
+        "MacBook Pro 13 pouces (2018-2020)"
+      ],
+      "vedette": false
+    },
+    {
+      "id": "bat-005",
+      "nom": "Batterie HP ProBook 440 / 450 G5",
+      "slug": "batterie-hp-probook-450-g5",
+      "categorie": "batteries",
+      "marque": "HP",
+      "description": "Batterie de remplacement 48 Wh pour HP ProBook 430, 440, 450 et 455 G5.",
+      "caracteristiques": [
+        "Type : batterie Lithium-ion rechargeable",
+        "Tension : 11,4 V",
+        "Capacité : 48 Wh",
+        "Cellules : 3 cellules",
+        "Connectique : connecteur interne HP",
+        "Compatibilité : voir la liste des modèles ci-dessous"
+      ],
+      "prix": 28000,
+      "prix_barre": null,
+      "etat": "neuf",
+      "garantie_mois": 3,
+      "stock": 10,
+      "image_principale": "static/img/products/batterie-hp.svg",
+      "images": [
+        "static/img/products/batterie-hp.svg",
+        "static/img/products/batterie-detail.svg"
+      ],
+      "modeles_compatibles": [
+        "HP ProBook 440 G5",
+        "HP ProBook 450 G5",
+        "HP ProBook 455 G5",
+        "HP ProBook 430 G5"
+      ],
+      "vedette": false
+    },
+    {
+      "id": "chg-001",
+      "nom": "Chargeur HP 65 W — 4,5 × 3,0 mm",
+      "slug": "chargeur-hp-65w",
+      "categorie": "chargeurs",
+      "marque": "HP",
+      "description": "Bloc secteur 65 W pour HP, connecteur rond 4,5 × 3,0 mm.",
+      "caracteristiques": [
+        "Puissance : 65 W",
+        "Tension de sortie : 19,5 V",
+        "Intensité : 3,33 A",
+        "Connecteur : rond 4,5 × 3,0 mm",
+        "Câble : 1,2 m avec cordon secteur",
+        "Protection : surtension et surchauffe"
+      ],
+      "prix": 15000,
+      "prix_barre": 18000,
+      "etat": "neuf",
+      "garantie_mois": 3,
+      "stock": 8,
+      "image_principale": "static/img/products/chargeur-hp.svg",
+      "images": [
+        "static/img/products/chargeur-hp.svg",
+        "static/img/products/chargeur-detail.svg"
+      ],
+      "modeles_compatibles": [
+        "HP 250 G7",
+        "HP 255 G7",
+        "HP ProBook 440 G5",
+        "HP ProBook 450 G5",
+        "HP EliteBook 840 G6"
+      ],
+      "vedette": true
+    },
+    {
+      "id": "chg-002",
+      "nom": "Chargeur Dell 65 W — 4,5 mm",
+      "slug": "chargeur-dell-65w",
+      "categorie": "chargeurs",
+      "marque": "Dell",
+      "description": "Bloc secteur 65 W pour Dell Latitude et Inspiron, connecteur rond 4,5 mm.",
+      "caracteristiques": [
+        "Puissance : 65 W",
+        "Tension de sortie : 19,5 V",
+        "Intensité : 3,34 A",
+        "Connecteur : rond 4,5 mm",
+        "Câble : 1,2 m avec cordon secteur",
+        "Protection : surtension et surchauffe"
+      ],
+      "prix": 17000,
+      "prix_barre": null,
+      "etat": "neuf",
+      "garantie_mois": 3,
+      "stock": 3,
+      "image_principale": "static/img/products/chargeur-dell.svg",
+      "images": [
+        "static/img/products/chargeur-dell.svg",
+        "static/img/products/chargeur-detail.svg"
+      ],
+      "modeles_compatibles": [
+        "Dell Latitude 5410",
+        "Dell Latitude 5510",
+        "Dell Latitude 7420",
+        "Dell Latitude 3400"
+      ],
+      "vedette": false
+    },
+    {
+      "id": "chg-003",
+      "nom": "Chargeur Lenovo 65 W — connecteur rond",
+      "slug": "chargeur-lenovo-65w",
+      "categorie": "chargeurs",
+      "marque": "Lenovo",
+      "description": "Bloc secteur 65 W pour Lenovo ThinkPad et IdeaPad à connecteur rond.",
+      "caracteristiques": [
+        "Puissance : 65 W",
+        "Tension de sortie : 20 V",
+        "Intensité : 3,25 A",
+        "Connecteur : rond Lenovo",
+        "Câble : 1,2 m avec cordon secteur",
+        "Protection : surtension et surchauffe"
+      ],
+      "prix": 16000,
+      "prix_barre": 19000,
+      "etat": "neuf",
+      "garantie_mois": 3,
+      "stock": 5,
+      "image_principale": "static/img/products/chargeur-lenovo.svg",
+      "images": [
+        "static/img/products/chargeur-lenovo.svg",
+        "static/img/products/chargeur-detail.svg"
+      ],
+      "modeles_compatibles": [
+        "Lenovo ThinkPad T14 Gen 1",
+        "Lenovo ThinkPad T14 Gen 2",
+        "Lenovo ThinkPad L14",
+        "Lenovo IdeaPad 3"
+      ],
+      "vedette": false
+    },
+    {
+      "id": "chg-004",
+      "nom": "Chargeur USB-C 65 W",
+      "slug": "chargeur-usb-c-65w",
+      "categorie": "chargeurs",
+      "marque": "Universel",
+      "description": "Chargeur USB-C 65 W Power Delivery, câble USB-C fourni.",
+      "caracteristiques": [
+        "Puissance : 65 W (Power Delivery)",
+        "Tension de sortie : 5 V / 9 V / 15 V / 20 V",
+        "Intensité maximale : 3,25 A",
+        "Connecteur : USB-C",
+        "Câble : USB-C vers USB-C fourni",
+        "Protection : surtension, surintensité et surchauffe"
+      ],
+      "prix": 22000,
+      "prix_barre": 26000,
+      "etat": "neuf",
+      "garantie_mois": 6,
+      "stock": 2,
+      "image_principale": "static/img/products/chargeur-usbc.svg",
+      "images": [
+        "static/img/products/chargeur-usbc.svg",
+        "static/img/products/chargeur-detail.svg"
+      ],
+      "modeles_compatibles": [
+        "HP EliteBook 840 G6",
+        "Dell Latitude 7420",
+        "Lenovo ThinkPad T14 Gen 2",
+        "MacBook Air 13 pouces (2018-2020)",
+        "MacBook Pro 13 pouces (2018-2020)"
+      ],
+      "vedette": false
+    },
+    {
+      "id": "chg-005",
+      "nom": "Chargeur HP 45 W — 4,5 × 3,0 mm",
+      "slug": "chargeur-hp-45w",
+      "categorie": "chargeurs",
+      "marque": "HP",
+      "description": "Bloc secteur compact 45 W pour HP d’entrée de gamme.",
+      "caracteristiques": [
+        "Puissance : 45 W",
+        "Tension de sortie : 19,5 V",
+        "Intensité : 2,31 A",
+        "Connecteur : rond 4,5 × 3,0 mm",
+        "Câble : 1,2 m avec cordon secteur",
+        "Protection : surtension et surchauffe"
+      ],
+      "prix": 13500,
+      "prix_barre": null,
+      "etat": "neuf",
+      "garantie_mois": 3,
+      "stock": 0,
+      "image_principale": "static/img/products/chargeur-hp.svg",
+      "images": [
+        "static/img/products/chargeur-hp.svg",
+        "static/img/products/chargeur-detail.svg"
+      ],
+      "modeles_compatibles": [
+        "HP 250 G7",
+        "HP 255 G7",
+        "HP 14",
+        "HP Stream 14"
+      ],
+      "vedette": false
+    }
+  ],
+  "services": [
+    {
+      "id": "srv-001",
+      "titre": "Dépannage informatique",
+      "slug": "depannage-informatique",
+      "description": "Démarrage impossible, ralentissements, blocages ou problème de connexion.",
+      "icone": "wrench",
+      "prix_indicatif": "Sur devis"
+    },
+    {
+      "id": "srv-002",
+      "titre": "Installation de Windows",
+      "slug": "installation-windows",
+      "description": "Installation de Windows, mises à jour et pilotes.",
+      "icone": "monitor",
+      "prix_indicatif": "Sur devis"
+    },
+    {
+      "id": "srv-003",
+      "titre": "Nettoyage et antivirus",
+      "slug": "nettoyage-antivirus",
+      "description": "Nettoyage, suppression de programmes indésirables et protection antivirus.",
+      "icone": "bouclier",
+      "prix_indicatif": "Sur devis"
+    },
+    {
+      "id": "srv-004",
+      "titre": "Remplacement de pièces",
+      "slug": "remplacement-pieces",
+      "description": "Batterie, écran ou disque dur : on vérifie la compatibilité, puis on remplace.",
+      "icone": "battery",
+      "prix_indicatif": "Sur devis"
+    },
+    {
+      "id": "srv-005",
+      "titre": "Récupération de données",
+      "slug": "recuperation-donnees",
+      "description": "Fichiers perdus après une panne ou une suppression accidentelle.",
+      "icone": "database",
+      "prix_indicatif": "Sur devis"
+    },
+    {
+      "id": "srv-006",
+      "titre": "Contrat d’entretien pour entreprise",
+      "slug": "contrat-entreprise",
+      "description": "Suivi des postes et dépannages ponctuels.",
+      "icone": "building",
+      "prix_indicatif": "Sur devis"
+    }
+  ]
+}

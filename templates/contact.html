@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load ui %}
+
+{% block data_page %}contact{% endblock %}
+
+{% block contenu %}
+  <section class="page-entete">
+    <div class="de-conteneur">
+      <nav class="fil-ariane" aria-label="Fil d’Ariane">
+        <ol class="fil-ariane__liste">
+          <li><a href="{% url 'accueil' %}">Accueil</a></li>
+          <li aria-current="page">Contact</li>
+        </ol>
+      </nav>
+      <p class="surtitre">Contact</p>
+      <h1>Contactez Doudou Électronique</h1>
+      <p class="page-entete__intro">Une question sur un produit, une compatibilité ou une réparation&nbsp;? Appelez, écrivez sur WhatsApp ou remplissez le formulaire.</p>
+    </div>
+  </section>
+
+  <section class="section section--contact" aria-label="Coordonnées">
+    <div class="de-conteneur">
+      <div class="grille-coordonnees" id="coordonnees-contact">
+        <article class="carte-coordonnee">
+          {% icone 'telephone' 'carte-coordonnee__icone' %}
+          <h2 class="carte-coordonnee__titre">Téléphone</h2>
+          <p class="carte-coordonnee__valeur"><a href="{{ config_boutique.telephone_lien }}">{{ config_boutique.telephone_affiche }}</a></p>
+          <p class="carte-coordonnee__aide">Appel direct à la boutique.</p>
+          <a class="lien-fleche" href="{{ config_boutique.telephone_lien }}"><span>Appeler</span>{% icone 'chevron-droit' %}</a>
+        </article>
+
+        <article class="carte-coordonnee">
+          {% icone 'whatsapp' 'carte-coordonnee__icone' %}
+          <h2 class="carte-coordonnee__titre">WhatsApp</h2>
+          <p class="carte-coordonnee__valeur"><a href="{{ config_boutique.whatsapp_general_url }}" target="_blank" rel="noopener noreferrer">{{ config_boutique.telephone_affiche }}</a></p>
+          <p class="carte-coordonnee__aide">Conseils, disponibilité et commande.</p>
+          <a class="lien-fleche" href="{{ config_boutique.whatsapp_general_url }}" target="_blank" rel="noopener noreferrer"><span>Ouvrir WhatsApp</span>{% icone 'chevron-droit' %}</a>
+        </article>
+
+        <article class="carte-coordonnee">
+          {% icone 'mail' 'carte-coordonnee__icone' %}
+          <h2 class="carte-coordonnee__titre">E-mail{% if config_boutique.email_provisoire %} <span class="badge badge--provisoire">Provisoire</span>{% endif %}</h2>
+          <p class="carte-coordonnee__valeur carte-coordonnee__valeur--email"><a href="mailto:{{ config_boutique.email }}">{{ config_boutique.email }}</a></p>
+          {% if config_boutique.email_provisoire %}
+            <p class="carte-coordonnee__aide">Adresse e-mail provisoire, à confirmer.</p>
+          {% else %}
+            <p class="carte-coordonnee__aide">Réponse par e-mail.</p>
+          {% endif %}
+          <a class="lien-fleche" href="mailto:{{ config_boutique.email }}"><span>Écrire un e-mail</span>{% icone 'chevron-droit' %}</a>
+        </article>
+
+        <article class="carte-coordonnee">
+          {% icone 'pin' 'carte-coordonnee__icone' %}
+          <h2 class="carte-coordonnee__titre">Zone et site web</h2>
+          <p class="carte-coordonnee__valeur"><a href="{{ config_boutique.site_url }}">{{ config_boutique.domaine }}</a></p>
+          <p class="carte-coordonnee__aide">{{ config_boutique.pays }} — site vitrine et catalogue.</p>
+          <a class="lien-fleche" href="{% url 'catalogue' %}"><span>Voir le catalogue</span>{% icone 'chevron-droit' %}</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--formulaire section--formulaire-contact" id="ecrire" aria-labelledby="titre-formulaire-contact">
+    <div class="de-conteneur">
+      <div class="layout-formulaire">
+        <div class="layout-formulaire__intro">
+          <p class="surtitre">Écrivez-nous</p>
+          <h2 id="titre-formulaire-contact">Un message, une question&nbsp;?</h2>
+          <p>Décrivez votre besoin&nbsp;: nous vous répondons avec les informations utiles ou un devis.</p>
+          <p>Pour un échange plus rapide, écrivez-nous directement sur WhatsApp.</p>
+          <p class="layout-formulaire__actions">
+            <a class="btn btn-secondaire" href="{{ config_boutique.whatsapp_general_url }}" target="_blank" rel="noopener noreferrer">
+              {% icone 'whatsapp' %}<span>Écrire sur WhatsApp</span>
+            </a>
+          </p>
+          <p class="note-information">
+            {% icone 'info' 'note-information__icone' %}
+            <span>Votre message est enregistré par la boutique. Vous pouvez aussi nous joindre directement sur WhatsApp.</span>
+          </p>
+        </div>
+
+        <div class="carte-formulaire">
+          {% if form_envoye %}
+            <div class="alerte-succes" role="status">
+              {% icone 'check-cercle' 'alerte-succes__icone' %}
+              <div class="alerte-succes__contenu">
+                <p class="alerte-succes__titre">Votre message a bien été enregistré.</p>
+                <p>Pour une réponse plus rapide, envoyez-le aussi sur WhatsApp&nbsp;: le message est pré-rempli avec vos informations.</p>
+                <a class="btn btn-primaire" href="{{ lien_whatsapp_confirmation }}" target="_blank" rel="noopener noreferrer">{% icone 'whatsapp' %}<span>Envoyer sur WhatsApp</span></a>
+              </div>
+            </div>
+            <p class="formulaire__note">
+              {% icone 'info' 'formulaire__note-icone' %}
+              <span>Besoin d’écrire un nouveau message&nbsp;? <a href="{% url 'contact' %}#ecrire">Remplir à nouveau le formulaire</a>.</span>
+            </p>
+          {% else %}
+            <form class="formulaire" id="formulaire-contact" method="post" action="{% url 'contact' %}#ecrire" aria-labelledby="titre-formulaire-contact">
+              {% csrf_token %}
+              {% if form.non_field_errors %}
+                <div role="alert">
+                  {% for erreur in form.non_field_errors %}<p class="champ-erreur">{{ erreur }}</p>{% endfor %}
+                </div>
+              {% endif %}
+
+              <div class="champ">
+                <label for="contact-nom">Nom complet <span class="champ__requis">obligatoire</span></label>
+                <input id="contact-nom" name="nom" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="Ex.&nbsp;: Awa Koné" value="{{ form.nom.value|default_if_none:'' }}"{% if form.nom.errors %} aria-invalid="true" aria-describedby="contact-nom-erreur"{% endif %}>
+                {% if form.nom.errors %}<div id="contact-nom-erreur">{% for erreur in form.nom.errors %}<p class="champ-erreur">{{ erreur }}</p>{% endfor %}</div>{% endif %}
+              </div>
+
+              <div class="champ">
+                <label for="contact-coordonnee">Téléphone ou e-mail <span class="champ__requis">obligatoire</span></label>
+                <input id="contact-coordonnee" name="coordonnee" type="text" autocomplete="on" required maxlength="120" placeholder="Ex.&nbsp;: 07 00 00 00 00 ou nom@exemple.com" value="{{ form.coordonnee.value|default_if_none:'' }}"{% if form.coordonnee.errors %} aria-invalid="true" aria-describedby="contact-coordonnee-erreur"{% endif %}>
+                {% if form.coordonnee.errors %}<div id="contact-coordonnee-erreur">{% for erreur in form.coordonnee.errors %}<p class="champ-erreur">{{ erreur }}</p>{% endfor %}</div>{% endif %}
+              </div>
+
+              <div class="champ">
+                <label for="contact-sujet">Sujet <span class="champ__requis">obligatoire</span></label>
+                <input id="contact-sujet" name="sujet" type="text" required minlength="3" maxlength="120" placeholder="Ex.&nbsp;: Compatibilité batterie HP 250 G7" value="{{ form.sujet.value|default_if_none:'' }}"{% if form.sujet.errors %} aria-invalid="true" aria-describedby="contact-sujet-erreur"{% endif %}>
+                {% if form.sujet.errors %}<div id="contact-sujet-erreur">{% for erreur in form.sujet.errors %}<p class="champ-erreur">{{ erreur }}</p>{% endfor %}</div>{% endif %}
+              </div>
+
+              <div class="champ">
+                <label for="contact-message">Message <span class="champ__requis">obligatoire</span></label>
+                <textarea id="contact-message" name="message" rows="6" required minlength="10" maxlength="1500" placeholder="Écrivez votre question ou décrivez votre besoin…"{% if form.message.errors %} aria-invalid="true" aria-describedby="contact-message-erreur"{% endif %}>{{ form.message.value|default_if_none:'' }}</textarea>
+                {% if form.message.errors %}<div id="contact-message-erreur">{% for erreur in form.message.errors %}<p class="champ-erreur">{{ erreur }}</p>{% endfor %}</div>{% endif %}
+              </div>
+
+              <button type="submit" class="btn btn-primaire btn-large btn-bloc">
+                {% icone 'envoyer' %}<span>Envoyer le message</span>
+              </button>
+              <p class="formulaire__note">
+                {% icone 'info' 'formulaire__note-icone' %}
+                <span>Votre message est enregistré par la boutique. Vous pouvez aussi l’envoyer sur WhatsApp depuis la confirmation.</span>
+              </p>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load ui %}
+
+{% block data_page %}erreur{% endblock %}
+{% block meta_robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block contenu %}
+  <section class="page-entete page-entete--ariane" aria-label="Fil d’Ariane">
+    <div class="de-conteneur">
+      <nav class="fil-ariane" aria-label="Fil d’Ariane">
+        <ol class="fil-ariane__liste">
+          <li><a href="{% url 'accueil' %}">Accueil</a></li>
+          <li aria-current="page">Erreur serveur</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section--erreur" aria-labelledby="titre-500">
+    <div class="de-conteneur">
+      <div class="etat-vide etat-vide--page page-404">
+        <p class="page-404__code">Erreur 500</p>
+        {% icone 'alerte' 'etat-vide__icone' %}
+        <h1 id="titre-500">Une erreur inattendue s’est produite</h1>
+        <p>Nous sommes désolés de cette gêne. Réessayez dans un instant ou écrivez-nous directement sur WhatsApp.</p>
+        <div class="etat-vide__actions">
+          <a class="btn btn-primaire btn-large" href="{% url 'accueil' %}"><span>Retour à l’accueil</span></a>
+          <a class="btn btn-secondaire btn-large" href="{% url 'catalogue' %}">{% icone 'sac-catalogue' %}<span>Voir le catalogue</span></a>
+          <a class="btn btn-secondaire btn-large" href="{{ config_boutique.whatsapp_general_url }}" target="_blank" rel="noopener noreferrer">{% icone 'whatsapp' %}<span>Écrire sur WhatsApp</span></a>
+        </div>
+        <nav class="page-404__liens" aria-label="Accès rapides">
+          <p class="page-404__liens-titre">Accès rapides</p>
+          <ul>
+            <li><a href="{% url 'catalogue' %}?categorie=ordinateurs">Ordinateurs</a></li>
+            <li><a href="{% url 'catalogue' %}?categorie=batteries">Batteries</a></li>
+            <li><a href="{% url 'catalogue' %}?categorie=chargeurs">Chargeurs</a></li>
+            <li><a href="{% url 'services' %}">Services</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </section>
+{% endblock %}

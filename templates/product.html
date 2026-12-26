@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load ui %}
+
+{% block data_page %}produit{% endblock %}
+
+{% block contenu %}
+  <section class="page-entete page-entete--ariane" aria-label="Fil d’Ariane">
+    <div class="de-conteneur">
+      <nav class="fil-ariane" aria-label="Fil d’Ariane">
+        <ol class="fil-ariane__liste">
+          <li><a href="{% url 'accueil' %}">Accueil</a></li>
+          <li><a href="{% url 'catalogue' %}">Catalogue</a></li>
+          <li><a href="{% url 'catalogue' %}?categorie={{ produit.categorie.slug }}">{{ produit.categorie.libelle }}</a></li>
+          <li aria-current="page">{{ produit.nom }}</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section--fiche" aria-label="Fiche produit">
+    <div class="de-conteneur">
+      <div class="fiche-produit">
+        <div class="fiche-produit__galerie">
+          <div class="galerie__principale">
+            <img id="galerie-image" src="{{ galerie.0 }}" alt="{{ produit.nom }}" width="600" height="600" loading="eager" fetchpriority="high" decoding="async">
+            <span class="galerie__badges">
+              <span class="badge badge--etat">{{ produit.get_etat_display }}</span>
+              {% if produit.remise %}
+                <span class="badge badge--promo" aria-label="Promotion de {{ produit.remise }} pour cent">-{{ produit.remise }} %</span>
+              {% endif %}
+            </span>
+          </div>
+          {% if galerie|length > 1 %}
+            <div class="galerie__vignettes" role="group" aria-label="Choisir une image du produit">
+              {% for image in galerie %}
+                <button type="button" class="galerie__vignette{% if forloop.first %} est-active{% endif %}" data-index="{{ forloop.counter0 }}" data-image="{{ image }}" data-alt="{% if forloop.first %}{{ produit.nom }}{% else %}Détail du produit {{ produit.nom }} — vue {{ forloop.counter }}{% endif %}" aria-label="Afficher l’image {{ forloop.counter }} sur {{ galerie|length }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+                  <img src="{{ image }}" alt="" width="120" height="120" loading="lazy" decoding="async">
+                </button>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="fiche-produit__resume">
+          <p class="fiche-produit__marque">{{ produit.marque.nom }} <span class="fiche-produit__reference">Réf. {{ produit.slug }}</span></p>
+          <h1 class="fiche-produit__titre">{{ produit.nom }}</h1>
+          <div class="fiche-produit__prix-ligne">
+            <span class="fiche-produit__prix">{% prix produit.prix %}</span>
+            {% if produit.remise %}
+              <span class="fiche-produit__ancien-prix"><span class="sr-only">Prix initial : </span>{% prix produit.prix_barre %}</span>
+            {% endif %}
+          </div>
+          <p class="fiche-produit__stock {{ produit.stock_classe }}"><span class="point-statut" aria-hidden="true"></span>{{ produit.stock_libelle }}{% if produit.stock_note %} <span class="fiche-produit__stock-note">{{ produit.stock_note }}</span>{% endif %}</p>
+          <p class="fiche-produit__description-courte">{{ produit.description }}</p>
+
+          <div class="achat">
+            <div class="quantite">
+              <label class="quantite__label" for="quantite">Quantité</label>
+              <div class="quantite__controle">
+                <button type="button" class="quantite__bouton" id="quantite-moins" aria-label="Diminuer la quantité" disabled>{% icone_svg 'moins' %}</button>
+                <input class="quantite__champ" id="quantite" type="number" inputmode="numeric" min="1" max="{{ quantite_max }}" value="1" aria-describedby="total-indicatif">
+                <button type="button" class="quantite__bouton" id="quantite-plus" aria-label="Augmenter la quantité"{% if quantite_max <= 1 %} disabled{% endif %}>{% icone_svg 'plus' %}</button>
+              </div>
+            </div>
+            <p class="achat__total" id="total-indicatif">Total indicatif : <strong id="total-produit">{% prix produit.prix %}</strong></p>
+            <a class="btn btn-primaire btn-large btn-bloc" id="whatsapp-produit" href="{{ lien_whatsapp }}" target="_blank" rel="noopener noreferrer" aria-label="Commander maintenant : {{ produit.nom }}">
+              {% icone 'whatsapp' %}<span>Commander maintenant</span>
+            </a>
+            <a class="btn btn-secondaire btn-bloc" href="{{ config_boutique.telephone_lien }}" aria-label="Appeler {{ config_boutique.nom }} au {{ config_boutique.telephone_affiche }}">
+              {% icone 'telephone' %}<span>Appeler la boutique — {{ config_boutique.telephone_affiche }}</span>
+            </a>
+          </div>
+
+          <ul class="fiche-produit__atouts">
+            <li>{% icone_svg 'bouclier' %}<span><strong>Garantie :</strong> {{ produit.garantie_libelle }}</span></li>
+            <li>{% icone_svg 'check-cercle' %}<span><strong>État :</strong> {{ produit.get_etat_display }}</span></li>
+            <li>{% icone_svg 'whatsapp' %}<span><strong>Commande :</strong> message pré-rempli sur WhatsApp</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fiche-produit__details">
+        <section class="bloc-detail" aria-labelledby="titre-caracteristiques">
+          <h2 id="titre-caracteristiques">{% icone_svg 'check-cercle' %}<span>Caractéristiques</span></h2>
+          <ul class="liste-caracteristiques">
+            {% for ligne in produit.caracteristiques %}
+              <li>{% icone_svg 'check' %}<span>{{ ligne }}</span></li>
+            {% empty %}
+              <li><span>Aucune caractéristique renseignée.</span></li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        {% if produit.modeles_compatibles %}
+          <section class="bloc-detail bloc-detail--compatibilite" aria-labelledby="titre-compatibilite">
+            <h2 id="titre-compatibilite">{% icone_svg 'modele' %}<span>Compatibilité</span></h2>
+            <p>Compatibles avec les modèles suivants :</p>
+            <ul class="liste-compatibilite">
+              {% for modele in produit.modeles_compatibles %}
+                <li>{% icone_svg 'check' %}<span>{{ modele }}</span></li>
+              {% endfor %}
+            </ul>
+            <p class="bloc-detail__note">{% icone_svg 'info' %}<span>La compatibilité dépend de la référence exacte de votre appareil. En cas de doute, envoyez-nous le modèle de votre ordinateur sur WhatsApp avant de commander.</span></p>
+          </section>
+        {% endif %}
+
+        <section class="bloc-detail bloc-detail--garantie" aria-labelledby="titre-garantie">
+          <h2 id="titre-garantie">{% icone_svg 'bouclier' %}<span>Garantie et état</span></h2>
+          <dl class="liste-garantie">
+            <div><dt>Garantie</dt><dd>{{ produit.garantie_libelle }}</dd></div>
+            <div><dt>État du produit</dt><dd>{{ produit.get_etat_display }}</dd></div>
+            <div><dt>Disponibilité</dt><dd>{{ produit.stock_libelle }}</dd></div>
+            <div><dt>Catégorie</dt><dd>{{ produit.categorie.libelle }}</dd></div>
+          </dl>
+          <p class="bloc-detail__note">{% icone_svg 'info' %}<span>Les conditions de garantie sont à confirmer avec la boutique avant la commande. Le catalogue est provisoire.</span></p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  {% if similaires %}
+    <section class="section section--similaires" id="section-similaires" aria-labelledby="titre-similaires">
+      <div class="de-conteneur">
+        <div class="entete-section">
+          <p class="surtitre">À découvrir aussi</p>
+          <h2 id="titre-similaires">Produits similaires</h2>
+          <p class="entete-section__intro">D’autres références de la même catégorie.</p>
+        </div>
+        <div class="grille-produits grille-produits--similaires" id="produits-similaires">
+          {% for produit in similaires %}
+            {% include 'includes/carte-produit.html' %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  <script type="application/ld+json">{{ produit_json_ld|safe }}</script>
+  {{ produit_donnees|json_script:"produit-donnees" }}
+{% endblock %}

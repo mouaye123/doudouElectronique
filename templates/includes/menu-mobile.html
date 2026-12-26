@@ -1,0 +1,29 @@
+{% load ui %}
+<aside class="menu-mobile" id="menu-mobile" role="dialog" aria-modal="true" aria-labelledby="titre-menu-mobile" aria-hidden="true" tabindex="-1">
+  <div class="menu-mobile__entete">
+    <span class="menu-mobile__titre" id="titre-menu-mobile">Navigation</span>
+    <button class="bouton-icone bouton-icone--clair menu-mobile__fermer" type="button" aria-label="Fermer le menu">
+      {% icone_svg 'fermer' %}
+    </button>
+  </div>
+
+  <nav class="menu-mobile__navigation" aria-label="Navigation mobile">
+    <ul class="menu-mobile__liste">
+      {% for item in navigation %}
+        <li>
+          <a class="menu-mobile__lien{% if item.actif %} est-actif{% endif %}" href="{{ item.href }}"{% if item.actif %} aria-current="page"{% endif %}>{{ item.libelle }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <div class="menu-mobile__contact">
+    <p class="menu-mobile__contact-titre">Besoin d’un conseil ?</p>
+    <a class="menu-mobile__coordonnee" href="{{ config_boutique.telephone_lien }}">
+      {% icone_svg 'telephone' %}<span>{{ config_boutique.telephone_affiche }}</span>
+    </a>
+    <a class="btn btn-clair btn-bloc" href="{{ config_boutique.whatsapp_general_url }}" target="_blank" rel="noopener noreferrer">
+      {% icone 'whatsapp' %}<span>Écrire sur WhatsApp</span>
+    </a>
+  </div>
+</aside>

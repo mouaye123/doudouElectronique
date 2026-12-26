@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% load ui %}
+
+{% block data_page %}catalogue{% endblock %}
+
+{% block contenu %}
+  <section class="page-entete">
+    <div class="de-conteneur">
+      <nav class="fil-ariane" aria-label="Fil d’Ariane">
+        <ol class="fil-ariane__liste">
+          <li><a href="{% url 'accueil' %}">Accueil</a></li>
+          <li aria-current="page">Catalogue</li>
+        </ol>
+      </nav>
+      <p class="surtitre">Catalogue</p>
+      <h1 id="titre-catalogue">{{ titre_catalogue }}</h1>
+      <p class="page-entete__intro">Ordinateurs portables, batteries et chargeurs&nbsp;: filtrez par catégorie, marque, prix ou état, ou cherchez par modèle d’ordinateur.</p>
+    </div>
+  </section>
+
+  <section class="section section--catalogue" aria-label="Produits du catalogue">
+    <div class="de-conteneur">
+      <form class="catalogue-layout" id="formulaire-catalogue" method="get" action="{% url 'catalogue' %}">
+        <aside class="filtres" id="filtres" aria-label="Filtres du catalogue">
+          <div class="filtres__entete">
+            <h2 class="filtres__titre">Filtres</h2>
+            <a class="lien-bouton" href="{% url 'catalogue' %}">Réinitialiser</a>
+          </div>
+
+          <fieldset class="groupe-filtre">
+            <legend class="groupe-filtre__legende">Catégorie</legend>
+            <div class="liste-options">
+              <label class="option-filtre" for="categorie-toutes">
+                <input type="radio" id="categorie-toutes" name="categorie" value=""{% if toutes_categories_actives %} checked{% endif %}>
+                <span class="option-filtre__libelle">Toutes les catégories</span>
+                <span class="option-filtre__total">{{ total_produits }}</span>
+              </label>
+              {% for option in categories_options %}
+                <label class="option-filtre" for="{{ option.id }}">
+                  <input type="radio" id="{{ option.id }}" name="categorie" value="{{ option.slug }}"{% if option.actif %} checked{% endif %}>
+                  <span class="option-filtre__libelle">{{ option.libelle }}</span>
+                  <span class="option-filtre__total">{{ option.total }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+
+          {% if marques_options %}
+            <fieldset class="groupe-filtre">
+              <legend class="groupe-filtre__legende">Marque</legend>
+              <div class="liste-options">
+                {% for option in marques_options %}
+                  <label class="option-filtre" for="{{ option.id }}">
+                    <input type="checkbox" id="{{ option.id }}" name="marque" value="{{ option.slug }}"{% if option.actif %} checked{% endif %}>
+                    <span class="option-filtre__libelle">{{ option.nom }}</span>
+                    <span class="option-filtre__total">{{ option.total }}</span>
+                  </label>
+                {% endfor %}
+              </div>
+            </fieldset>
+          {% endif %}
+
+          <fieldset class="groupe-filtre">
+            <legend class="groupe-filtre__legende">Prix (FCFA)</legend>
+            <div class="champs-prix">
+              <div class="champ-court">
+                <label for="filtre-prix-min">Minimum</label>
+                <input id="filtre-prix-min" name="prix_min" type="number" inputmode="numeric" min="0" step="500" placeholder="0" value="{{ filtres.prix_min }}">
+              </div>
+              <div class="champ-court">
+                <label for="filtre-prix-max">Maximum</label>
+                <input id="filtre-prix-max" name="prix_max" type="number" inputmode="numeric" min="0" step="500" placeholder="500 000" value="{{ filtres.prix_max }}">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="groupe-filtre">
+            <legend class="groupe-filtre__legende">État</legend>
+            <div class="liste-options">
+              {% for option in etats_options %}
+                <label class="option-filtre" for="{{ option.id }}">
+                  <input type="checkbox" id="{{ option.id }}" name="etat" value="{{ option.code }}"{% if option.actif %} checked{% endif %}>
+                  <span class="option-filtre__libelle">{{ option.libelle }}</span>
+                  <span class="option-filtre__total">{{ option.total }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+
+          <div class="groupe-filtre">
+            <label class="groupe-filtre__legende" for="filtre-disponibilite">Disponibilité</label>
+            <select id="filtre-disponibilite" name="dispo">
+              {% for option in dispos_options %}
+                <option value="{{ option.code }}"{% if option.actif %} selected{% endif %}>{{ option.libelle }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="groupe-filtre groupe-filtre--dernier">
+            <label class="groupe-filtre__legende" for="filtre-modele">Modèle d’ordinateur</label>
+            <div class="champ-recherche">
+              {% icone 'modele' %}
+              <input id="filtre-modele" name="modele" type="search" value="{{ filtres.modele }}" placeholder="Ex.&nbsp;: HP 250 G7" autocomplete="off" aria-describedby="aide-modele">
+            </div>
+            <p class="champ__aide" id="aide-modele">Recherche de compatibilité pour les batteries et chargeurs uniquement.</p>
+          </div>
+
+          <noscript>
+            <button type="submit" class="btn btn-primaire btn-bloc">Appliquer les filtres</button>
+          </noscript>
+          <button type="submit" class="btn btn-primaire btn-bloc filtres__fermer" id="fermer-filtres">Voir les résultats</button>
+        </aside>
+
+        <div class="catalogue-resultats" id="catalogue-resultats">
+          <div class="catalogue-barre">
+            <div class="champ-recherche catalogue-recherche">
+              <label class="sr-only" for="filtre-recherche">Rechercher un produit</label>
+              {% icone 'recherche' %}
+              <input id="filtre-recherche" name="q" type="search" value="{{ filtres.q }}" placeholder="Rechercher un produit, une marque, un modèle…" autocomplete="off">
+            </div>
+            <button type="button" class="btn btn-secondaire bouton-filtres-mobile" id="bouton-filtres" aria-controls="filtres" aria-expanded="false">
+              {% icone 'filtre' %}<span>Filtres</span><span class="compteur-filtres" id="compteur-filtres"{% if not nb_filtres_actifs %} hidden{% endif %}>{{ nb_filtres_actifs }}</span>
+            </button>
+            <div class="catalogue-tri">
+              <label for="filtre-tri">Trier par</label>
+              <select id="filtre-tri" name="tri">
+                {% for option in tris_options %}
+                  <option value="{{ option.code }}"{% if option.actif %} selected{% endif %}>{{ option.libelle }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <p class="catalogue-compteur" id="catalogue-compteur" role="status" aria-live="polite">
+            {% if page_obj.paginator.count %}
+              {{ page_obj.paginator.count }} produit{{ page_obj.paginator.count|pluralize }} trouvé{{ page_obj.paginator.count|pluralize }} sur {{ total_produits }} référence{{ total_produits|pluralize }}{% if is_paginated %} — page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}{% endif %}.
+            {% else %}
+              Aucun produit trouvé sur {{ total_produits }} référence{{ total_produits|pluralize }}.
+            {% endif %}
+          </p>
+
+          {% if page_obj.object_list %}
+            <div class="grille-produits" id="catalogue-grille">
+              {% for produit in page_obj.object_list %}
+                {% include 'includes/carte-produit.html' %}
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="etat-vide" id="catalogue-vide">
+              {% icone 'sac-catalogue' 'etat-vide__icone' %}
+              <h2>Aucun produit ne correspond à votre recherche</h2>
+              <p>Modifiez les filtres, élargissez la fourchette de prix ou cherchez un autre modèle d’ordinateur.</p>
+              <a class="btn btn-primaire" href="{% url 'catalogue' %}">{% icone 'reinitialiser' %}<span>Réinitialiser les filtres</span></a>
+            </div>
+          {% endif %}
+
+          {% if is_paginated %}
+            <nav class="pagination" id="catalogue-pagination" aria-label="Pagination du catalogue">
+              {% if page_precedente_url %}
+                <a class="pagination__lien pagination__fleche" href="{{ page_precedente_url }}" aria-label="Page précédente">{% icone_svg 'chevron-gauche' %}</a>
+              {% else %}
+                <button type="button" class="pagination__lien pagination__fleche" disabled aria-label="Page précédente">{% icone_svg 'chevron-gauche' %}</button>
+              {% endif %}
+
+              {% for page in pages %}
+                {% if page.ellipse %}
+                  <span class="pagination__ellipse" aria-hidden="true">…</span>
+                {% elif page.actif %}
+                  <a class="pagination__lien est-actif" href="{{ page.url }}" aria-label="Page {{ page.numero }}" aria-current="page">{{ page.numero }}</a>
+                {% else %}
+                  <a class="pagination__lien" href="{{ page.url }}" aria-label="Page {{ page.numero }}">{{ page.numero }}</a>
+                {% endif %}
+              {% endfor %}
+
+              {% if page_suivante_url %}
+                <a class="pagination__lien pagination__fleche" href="{{ page_suivante_url }}" aria-label="Page suivante">{% icone_svg 'chevron-droit' %}</a>
+              {% else %}
+                <button type="button" class="pagination__lien pagination__fleche" disabled aria-label="Page suivante">{% icone_svg 'chevron-droit' %}</button>
+              {% endif %}
+            </nav>
+          {% endif %}
+
+          <p class="mention-catalogue">{% icone 'info' %}<span>{{ config_boutique.mention_catalogue }}</span></p>
+        </div>
+      </form>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-labelledby="t">
+  <title id="t">Batterie pour ordinateur portable, illustration</title>
+  <rect width="600" height="600" fill="#FAF8FF"/>
+  <circle cx="300" cy="300" r="228" fill="#F4F0FD"/>
+  <circle cx="152" cy="150" r="30" fill="#EDE7FB"/>
+  <circle cx="462" cy="446" r="24" fill="#E3DAF7"/>
+  <ellipse cx="300" cy="456" rx="190" ry="18" fill="#E3DAF7"/>
+  <rect x="90" y="202" width="420" height="252" rx="34" fill="#C9B8F0"/>
+  <rect x="98" y="210" width="404" height="236" rx="28" fill="#FFFFFF"/>
+  <rect x="128" y="238" width="148" height="180" rx="14" fill="#EDE7FB"/>
+  <circle cx="172" cy="282" r="26" fill="#5B21B6"/>
+  <path d="M177 263 163 286h11l-4 19 16-26h-11l2-16Z" fill="#FFFFFF"/>
+  <rect x="206" y="268" width="46" height="10" rx="5" fill="#3B0F7A"/>
+  <rect x="206" y="290" width="34" height="8" rx="4" fill="#A78BEA"/>
+  <rect x="150" y="344" width="102" height="12" rx="6" fill="#C9B8F0"/>
+  <rect x="150" y="370" width="78" height="12" rx="6" fill="#E3DAF7"/>
+  <rect x="304" y="238" width="168" height="44" rx="10" fill="#5B21B6"/>
+  <rect x="304" y="300" width="168" height="44" rx="10" fill="#5B21B6"/>
+  <rect x="304" y="362" width="168" height="44" rx="10" fill="#5B21B6"/>
+  <rect x="322" y="254" width="76" height="12" rx="6" fill="#EDE7FB"/>
+  <rect x="322" y="316" width="104" height="12" rx="6" fill="#EDE7FB"/>
+  <rect x="322" y="378" width="88" height="12" rx="6" fill="#EDE7FB"/>
+  <rect x="230" y="186" width="140" height="28" rx="8" fill="#5B21B6"/>
+  <rect x="250" y="194" width="18" height="12" rx="4" fill="#C9B8F0"/>
+  <rect x="280" y="194" width="18" height="12" rx="4" fill="#C9B8F0"/>
+  <rect x="310" y="194" width="18" height="12" rx="4" fill="#C9B8F0"/>
+</svg>

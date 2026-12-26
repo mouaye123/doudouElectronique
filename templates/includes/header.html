@@ -1,0 +1,31 @@
+{% load static ui %}
+<header class="entete-site" id="entete-site">
+  <div class="entete-site__inner de-conteneur">
+    <a class="marque" href="{% url 'accueil' %}" aria-label="{{ config_boutique.nom }} — Accueil">
+      <img class="marque__logo" src="{% static 'img/logo.svg' %}" alt="" width="44" height="44" decoding="async">
+      <span class="marque__texte" aria-hidden="true">
+        <span class="marque__nom">{{ config_boutique.nom_court }}</span>
+        <span class="marque__sous">{{ config_boutique.nom_suite }}</span>
+      </span>
+    </a>
+
+    <nav class="navigation-principale" aria-label="Navigation principale">
+      <ul class="navigation-principale__liste">
+        {% for item in navigation %}
+          <li>
+            <a class="navigation-principale__lien{% if item.actif %} est-actif{% endif %}" href="{{ item.href }}"{% if item.actif %} aria-current="page"{% endif %}>{{ item.libelle }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="entete-site__actions">
+      <a class="btn btn-appel" href="{{ config_boutique.telephone_lien }}" aria-label="Appeler {{ config_boutique.nom }} au {{ config_boutique.telephone_affiche }}">
+        {% icone_svg 'telephone' %}<span class="btn-appel__numero">{{ config_boutique.telephone_affiche }}</span>
+      </a>
+      <button class="bouton-icone bouton-menu" type="button" aria-controls="menu-mobile" aria-expanded="false" aria-label="Ouvrir le menu">
+        {% icone_svg 'menu' %}
+      </button>
+    </div>
+  </div>
+</header>

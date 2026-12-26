@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-labelledby="t">
+  <title id="t">Détail d'un connecteur de chargeur, illustration</title>
+  <rect width="600" height="600" fill="#F4F0FD"/>
+  <circle cx="128" cy="132" r="76" fill="#EDE7FB"/>
+  <circle cx="476" cy="464" r="58" fill="#E3DAF7"/>
+  <path d="M86 206c96-14 106 116 200 116s100-70 172-42" fill="none" stroke="#3B0F7A" stroke-width="22" stroke-linecap="round"/>
+  <path d="M86 230c96-14 106 116 200 116s100-70 172-42" fill="none" stroke="#C9B8F0" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 18"/>
+  <rect x="130" y="270" width="250" height="120" rx="34" fill="#3B0F7A"/>
+  <rect x="142" y="282" width="226" height="96" rx="24" fill="#5B21B6"/>
+  <rect x="374" y="294" width="118" height="72" rx="22" fill="#211636"/>
+  <rect x="474" y="310" width="72" height="40" rx="14" fill="#FFFFFF"/>
+  <rect x="494" y="320" width="34" height="20" rx="8" fill="#5B21B6"/>
+  <circle cx="398" cy="330" r="8" fill="#C9B8F0"/>
+  <rect x="180" y="308" width="96" height="14" rx="7" fill="#EDE7FB"/>
+  <rect x="180" y="334" width="64" height="12" rx="6" fill="#C9B8F0"/>
+</svg>

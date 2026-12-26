@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% load ui %}
+
+{% block data_page %}services{% endblock %}
+
+{% block contenu %}
+  <section class="page-entete">
+    <div class="de-conteneur">
+      <nav class="fil-ariane" aria-label="Fil d’Ariane">
+        <ol class="fil-ariane__liste">
+          <li><a href="{% url 'accueil' %}">Accueil</a></li>
+          <li aria-current="page">Services</li>
+        </ol>
+      </nav>
+      <p class="surtitre">Services</p>
+      <h1>Maintenance informatique</h1>
+      <p class="page-entete__intro">Dépannage, installation de Windows, nettoyage, remplacement de pièces, récupération de données et entretien pour les entreprises. Décrivez votre besoin, nous répondons sur WhatsApp.</p>
+    </div>
+  </section>
+
+  <section class="section section--services" aria-labelledby="titre-liste-services">
+    <div class="de-conteneur">
+      <div class="entete-section">
+        <p class="surtitre">Nos interventions</p>
+        <h2 id="titre-liste-services">Nos services de maintenance</h2>
+        <p class="entete-section__intro">Chaque intervention fait l’objet d’un devis. Décrivez votre panne, nous vous indiquons la suite sur WhatsApp.</p>
+      </div>
+      {% if services %}
+        <div class="grille-services" id="liste-services">
+          {% for service in services %}
+            {% include 'includes/carte-service.html' %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="catalogue-compteur">Les services seront bientôt présentés.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="section section--cta section--cta-rapproche" aria-labelledby="titre-cta-depannage">
+    <div class="de-conteneur">
+      <div class="bande-cta">
+        <div class="bande-cta__contenu">
+          <p class="surtitre surtitre--clair">Dépannage</p>
+          <h2 id="titre-cta-depannage">Demander un dépannage sur WhatsApp</h2>
+          <p>Votre ordinateur ne démarre plus, ralentit ou affiche une erreur&nbsp;? Décrivez le problème en quelques lignes&nbsp;: nous vous indiquons la suite et le devis à prévoir.</p>
+          <div class="bande-cta__actions">
+            <a class="btn btn-clair btn-large" href="{{ config_boutique.whatsapp_depannage_url }}" target="_blank" rel="noopener noreferrer">
+              {% icone 'whatsapp' %}<span>Demander un dépannage sur WhatsApp</span>
+            </a>
+            <a class="btn btn-contour-clair btn-large" href="#demande-depannage">
+              <span>Remplir le formulaire</span>{% icone 'chevron-droit' %}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--formulaire" id="demande-depannage" aria-labelledby="titre-formulaire-depannage">
+    <div class="de-conteneur">
+      <div class="layout-formulaire">
+        <div class="layout-formulaire__intro">
+          <p class="surtitre">Formulaire de dépannage</p>
+          <h2 id="titre-formulaire-depannage">Décrivez votre panne</h2>
+          <p>Indiquez la marque, le modèle et le problème observé. Plus la description est précise, plus le diagnostic sera rapide.</p>
+          <ol class="liste-etapes">
+            <li>Vous décrivez l’appareil et le problème rencontré.</li>
+            <li>La boutique enregistre votre demande et vous pouvez aussi l’envoyer sur WhatsApp.</li>
+            <li>La boutique vous répond pour convenir de l’intervention.</li>
+          </ol>
+          <p class="note-information">
+            {% icone 'info' 'note-information__icone' %}
+            <span>Votre demande est transmise à la boutique. Le tarif est confirmé après description du besoin.</span>
+          </p>
+        </div>
+
+        <div class="carte-formulaire">
+          {% if demande_envoyee %}
+            <div class="alerte-succes" role="status">
+              {% icone 'check-cercle' 'alerte-succes__icone' %}
+              <div class="alerte-succes__contenu">
+                <p class="alerte-succes__titre">Votre demande de dépannage a bien été enregistrée.</p>
+                <p>Pour un traitement plus rapide, envoyez-la aussi sur WhatsApp&nbsp;: le message est pré-rempli avec vos informations.</p>
+                <a class="btn btn-primaire" href="{{ lien_whatsapp_confirmation }}" target="_blank" rel="noopener noreferrer">{% icone 'whatsapp' %}<span>Envoyer sur WhatsApp</span></a>
+              </div>
+            </div>
+            <p class="formulaire__note">
+              <span class="formulaire__note-icone">{% icone_svg 'info' %}</span>
+              <span>Besoin d’une nouvelle demande&nbsp;? <a href="{% url 'services' %}#demande-depannage">Remplir à nouveau le formulaire</a>.</span>
+            </p>
+          {% else %}
+            <form class="formulaire" id="formulaire-depannage" method="post" action="{% url 'services' %}#demande-depannage" aria-labelledby="titre-formulaire-depannage">
+              {% csrf_token %}
+              {% if form.non_field_errors %}
+                <div role="alert">
+                  {% for erreur in form.non_field_errors %}<p class="champ-erreur">{{ erreur }}</p>{% endfor %}
+                </div>
+              {% endif %}
+
+              <div class="formulaire__grille formulaire__grille--deux">
+                <div class="champ">
+                  <label for="depannage-nom">Nom complet <span class="champ__requis">obligatoire</span></label>
+                  <input id="depannage-nom" name="nom" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="Ex.&nbsp;: Awa Koné" value="{{ form.nom.value|default_if_none:'' }}"{% if form.nom.errors %} aria-invalid="true" aria-describedby="depannage-nom-erreur"{% endif %}>
+                  {% if form.nom.errors %}<div id="depannage-nom-erreur">{% for erreur in form.nom.errors %}<p class="champ-erreur">{{ erreur }}</p>{% endfor %}</div>{% endif %}
+                </div>
+                <div class="champ">
+                  <label for="depannage-telephone">Téléphone <span class="champ__requis">obligatoire</span></label>
+                  <input id="depannage-telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="24" placeholder="Ex.&nbsp;: 07 00 00 00 00" value="{{ form.telephone.value|default_if_none:'' }}"{% if form.telephone.errors %} aria-invalid="true" aria-describedby="depannage-telephone-erreur"{% endif %}>
+                  {% if form.telephone.errors %}<div id="depannage-telephone-erreur">{% for erreur in form.telephone.errors %}<p class="champ-erreur">{{ erreur }}</p>{% endfor %}</div>{% endif %}
+                </div>
+              </div>
+
+              <div class="champ">
+                <label for="depannage-appareil">Appareil <span class="champ__requis">obligatoire</span></label>
+                <input id="depannage-appareil" name="appareil" type="text" required minlength="2" maxlength="120" placeholder="Ex.&nbsp;: HP 250 G7 sous Windows 11" value="{{ form.appareil.value|default_if_none:'' }}"{% if form.appareil.errors %} aria-invalid="true" aria-describedby="depannage-appareil-erreur"{% endif %}>
+                {% if form.appareil.errors %}<div id="depannage-appareil-erreur">{% for erreur in form.appareil.errors %}<p class="champ-erreur">{{ erreur }}</p>{% endfor %}</div>{% endif %}
+              </div>
+
+              <div class="champ">
+                <label for="depannage-description">Description du problème <span class="champ__requis">obligatoire</span></label>
+                <textarea id="depannage-description" name="description" rows="5" required minlength="10" maxlength="1000" placeholder="Décrivez le problème&nbsp;: message affiché, panne, lenteurs, bruit anormal, chute…"{% if form.description.errors %} aria-invalid="true" aria-describedby="depannage-description-erreur"{% endif %}>{{ form.description.value|default_if_none:'' }}</textarea>
+                {% if form.description.errors %}<div id="depannage-description-erreur">{% for erreur in form.description.errors %}<p class="champ-erreur">{{ erreur }}</p>{% endfor %}</div>{% endif %}
+              </div>
+
+              <div class="champ">
+                <label for="depannage-email">E-mail <span class="champ__requis">facultatif</span></label>
+                <input id="depannage-email" name="email" type="email" autocomplete="email" maxlength="100" placeholder="Ex.&nbsp;: awa@exemple.com" value="{{ form.email.value|default_if_none:'' }}"{% if form.email.errors %} aria-invalid="true" aria-describedby="depannage-email-erreur"{% endif %}>
+                {% if form.email.errors %}<div id="depannage-email-erreur">{% for erreur in form.email.errors %}<p class="champ-erreur">{{ erreur }}</p>{% endfor %}</div>{% endif %}
+                <p class="champ__aide">Pour recevoir le devis par e-mail.</p>
+              </div>
+
+              <button type="submit" class="btn btn-primaire btn-large btn-bloc">
+                {% icone 'envoyer' %}<span>Envoyer ma demande de dépannage</span>
+              </button>
+              <p class="formulaire__note">
+                <span class="formulaire__note-icone">{% icone_svg 'info' %}</span>
+                <span>Votre demande est enregistrée par la boutique. Vous pourrez aussi l’envoyer sur WhatsApp pour accélérer le traitement.</span>
+              </p>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

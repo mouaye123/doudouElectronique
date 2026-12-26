@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="de-logo-title">
+  <title id="de-logo-title">Doudou Électronique</title>
+  <rect width="64" height="64" rx="16" fill="#5B21B6"/>
+  <path d="M17 15h13c10.4 0 17.5 6.8 17.5 17S40.4 49 30 49H17V15Z" fill="#FFFFFF"/>
+  <path d="M24 22h6c5.2 0 8.5 3.7 8.5 10S35.2 42 30 42h-6V22Z" fill="#5B21B6"/>
+  <path d="M33.2 24.2 27.4 33.5h4.5L30.6 39.8 36.7 30.1h-4.4l.9-5.9Z" fill="#FFFFFF"/>
+</svg>

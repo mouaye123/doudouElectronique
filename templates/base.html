@@ -1,0 +1,49 @@
+{% load static ui %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ titre_page }}</title>
+  <meta name="description" content="{{ description_page }}">
+  {% block meta_robots %}{% endblock %}
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <meta property="og:type" content="{{ og_type|default:'website' }}">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="{{ config_boutique.nom }}">
+  <meta property="og:title" content="{{ titre_page }}">
+  <meta property="og:description" content="{{ description_page }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="{{ og_image_absolue }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ titre_page }}">
+  <meta name="twitter:description" content="{{ description_page }}">
+  <meta name="twitter:image" content="{{ og_image_absolue }}">
+  <script src="{% static 'js/doudou.js' %}" defer></script>
+</head>
+<body data-page="{% block data_page %}accueil{% endblock %}">
+  <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
+  {% include 'includes/header.html' %}
+
+  <main id="contenu" tabindex="-1">
+    {% block contenu %}{% endblock %}
+  </main>
+
+  {% include 'includes/footer.html' %}
+  {% include 'includes/menu-mobile.html' %}
+  <div class="voile-menu" id="voile-menu" aria-hidden="true"></div>
+
+  <a class="whatsapp-flottant" href="{{ config_boutique.whatsapp_general_url }}" target="_blank" rel="noopener noreferrer" aria-label="Discuter avec {{ config_boutique.nom }} sur WhatsApp">
+    {% icone_svg 'whatsapp' %}<span class="whatsapp-flottant__texte">WhatsApp</span>
+  </a>
+
+  {{ config_js|json_script:"config-doudou" }}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

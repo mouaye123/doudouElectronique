@@ -1,0 +1,10 @@
+{% load ui %}
+<article class="carte-service" data-service="{{ service.slug }}">
+  {% icone service.icone 'carte-service__icone' %}
+  <h3 class="carte-service__titre">{{ service.titre }}</h3>
+  <p class="carte-service__description">{{ service.description }}</p>
+  <p class="carte-service__prix"><span>Tarif indicatif</span> {{ service.prix_indicatif }}</p>
+  <a class="btn btn-secondaire btn-bloc" href="{% lien_whatsapp_service service %}" target="_blank" rel="noopener noreferrer" aria-label="Demander un devis pour {{ service.titre }} sur WhatsApp">
+    {% icone 'whatsapp' %}<span>Demander sur WhatsApp</span>
+  </a>
+</article>

@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% load static ui %}
+
+{% block data_page %}accueil{% endblock %}
+
+{% block contenu %}
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="titre-hero">
+    <div class="de-conteneur hero__inner">
+      <div class="hero__contenu">
+        <p class="hero__etiquette">{% icone 'check-cercle' %}Électronique &amp; maintenance informatique</p>
+        <h1 id="titre-hero">Ordinateurs, batteries et chargeurs <span class="hero__accent">en Côte d’Ivoire.</span></h1>
+        <p class="hero__texte">Du matériel informatique choisi pour le travail et les études. Choisissez votre produit, envoyez votre commande sur WhatsApp&nbsp;: la boutique confirme la disponibilité et les modalités.</p>
+        <form class="hero__recherche" action="{% url 'catalogue' %}" method="get" role="search" aria-label="Rechercher un produit">
+          {% icone 'recherche' %}
+          <label class="sr-only" for="recherche-accueil">Rechercher un produit, une marque ou un modèle</label>
+          <input id="recherche-accueil" name="q" type="search" placeholder="Ordinateur, batterie, chargeur…" autocomplete="off">
+          <button type="submit" class="btn btn-primaire">Rechercher</button>
+        </form>
+        <div class="hero__actions">
+          <a class="btn btn-clair btn-large" href="{% url 'catalogue' %}"><span>Découvrir le catalogue</span>{% icone 'chevron-droit' %}</a>
+          <a class="btn btn-contour-clair btn-large" href="{{ config_boutique.whatsapp_general_url }}" target="_blank" rel="noopener noreferrer">{% icone 'whatsapp' %}<span>Demander un conseil</span></a>
+        </div>
+        <ul class="hero__points">
+          <li>{% icone 'check' %}Conseil avant achat</li>
+          <li>{% icone 'whatsapp' %}Commande sur WhatsApp</li>
+          <li>{% icone 'wrench' %}Services de maintenance</li>
+        </ul>
+      </div>
+      <div class="hero__visuel">
+        <div class="hero__cadre">
+          <img src="{% static 'img/products/portable-01.jpg' %}" alt="Ordinateur portable HP 250 G9, exemple de produit du catalogue Doudou Électronique" width="600" height="600" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <p class="hero__pastille hero__pastille--haut">{% icone 'bouclier' %}Garantie indiquée</p>
+        <p class="hero__pastille hero__pastille--bas">{% icone 'whatsapp' %}Commande WhatsApp</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engagements -->
+  <section class="bandeau-atouts" aria-label="Nos engagements">
+    <ul class="bandeau-atouts__liste de-conteneur">
+      <li class="bandeau-atouts__item">
+        {% icone 'check-cercle' 'bandeau-atouts__icone' %}
+        <span><strong>Conseil avant achat</strong><span class="bandeau-atouts__detail">Nous vous aidons à choisir la configuration ou la pièce adaptée.</span></span>
+      </li>
+      <li class="bandeau-atouts__item">
+        {% icone 'whatsapp' 'bandeau-atouts__icone' %}
+        <span><strong>Commande sur WhatsApp</strong><span class="bandeau-atouts__detail">Un message pré-rempli avec le produit, la quantité et le prix.</span></span>
+      </li>
+      <li class="bandeau-atouts__item">
+        {% icone 'bouclier' 'bandeau-atouts__icone' %}
+        <span><strong>Garantie indiquée</strong><span class="bandeau-atouts__detail">La durée de garantie est indiquée sur chaque fiche produit.</span></span>
+      </li>
+      <li class="bandeau-atouts__item">
+        {% icone 'wrench' 'bandeau-atouts__icone' %}
+        <span><strong>Maintenance informatique</strong><span class="bandeau-atouts__detail">Dépannage, installation de Windows, remplacement de pièces et récupération de données.</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Catégories -->
+  <section class="section" aria-labelledby="titre-categories">
+    <div class="de-conteneur">
+      <div class="entete-section entete-section--centre">
+        <p class="surtitre">Nos rayons</p>
+        <h2 id="titre-categories">Ordinateurs, batteries et chargeurs</h2>
+        <p class="entete-section__intro">Trouvez un ordinateur selon votre budget, la batterie de votre modèle ou le chargeur adapté.</p>
+      </div>
+      {% if categories %}
+        <div class="grille-categories">
+          {% for categorie in categories %}
+            <a class="carte-categorie" href="{{ categorie.get_absolute_url }}">
+              <span class="carte-categorie__media">
+                <img src="{{ categorie.image_url }}" alt="Illustration de la catégorie {{ categorie.libelle }}" width="600" height="600" loading="lazy" decoding="async">
+              </span>
+              <span class="carte-categorie__corps">
+                <span class="carte-categorie__entete">
+                  <span class="carte-categorie__titre">{{ categorie.libelle }}</span>
+                  <span class="carte-categorie__compteur">{{ categorie.nb_produits }} produit{{ categorie.nb_produits|pluralize }}</span>
+                </span>
+                <span class="carte-categorie__description">{{ categorie.description }}</span>
+                <span class="carte-categorie__lien">Voir les {{ categorie.libelle|lower }}{% icone_svg 'chevron-droit' %}</span>
+              </span>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="catalogue-compteur">Les catégories seront bientôt disponibles.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Produits à la une -->
+  <section class="section section--teinte" aria-labelledby="titre-produits">
+    <div class="de-conteneur">
+      <div class="entete-section entete-section--avec-lien">
+        <div>
+          <p class="surtitre">Sélection</p>
+          <h2 id="titre-produits">Produits à la une</h2>
+          <p class="entete-section__intro">Quelques références du catalogue. Prix et disponibilité à confirmer avec la boutique.</p>
+        </div>
+        <a class="lien-fleche" href="{% url 'catalogue' %}"><span>Tout le catalogue</span>{% icone 'chevron-droit' %}</a>
+      </div>
+      {% if produits_vedettes %}
+        <div class="grille-produits">
+          {% for produit in produits_vedettes %}
+            {% include 'includes/carte-produit.html' %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="catalogue-compteur">Les produits à la une arrivent bientôt. Consultez le catalogue pour voir toutes les références.</p>
+      {% endif %}
+      <p class="mention-catalogue">{% icone 'info' %}<span>{{ mention_catalogue }}</span></p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" aria-labelledby="titre-services-accueil">
+    <div class="de-conteneur">
+      <div class="entete-section entete-section--avec-lien">
+        <div>
+          <p class="surtitre">Maintenance informatique</p>
+          <h2 id="titre-services-accueil">Un ordinateur qui ralentit ou ne démarre plus&nbsp;?</h2>
+          <p class="entete-section__intro">Diagnostic, installation de Windows, nettoyage, remplacement de pièces et récupération de données.</p>
+        </div>
+        <a class="lien-fleche" href="{% url 'services' %}"><span>Tous les services</span>{% icone 'chevron-droit' %}</a>
+      </div>
+      {% if services %}
+        <div class="grille-services">
+          {% for service in services %}
+            {% include 'includes/carte-service.html' %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="catalogue-compteur">Les services seront bientôt présentés.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Appel à l'action -->
+  <section class="section section--cta" aria-labelledby="titre-cta">
+    <div class="de-conteneur">
+      <div class="bande-cta">
+        <div class="bande-cta__contenu">
+          <p class="surtitre surtitre--clair">Besoin d’un conseil&nbsp;?</p>
+          <h2 id="titre-cta">Un doute sur une batterie ou un chargeur&nbsp;?</h2>
+          <p>Envoyez-nous le modèle exact de votre ordinateur sur WhatsApp. Nous vérifions la compatibilité avant la commande.</p>
+          <div class="bande-cta__actions">
+            <a class="btn btn-clair btn-large" href="{{ config_boutique.whatsapp_general_url }}" target="_blank" rel="noopener noreferrer">{% icone 'whatsapp' %}<span>Écrire sur WhatsApp</span></a>
+            <a class="btn btn-contour-clair btn-large" href="{% url 'services' %}"><span>Voir les services</span>{% icone 'chevron-droit' %}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

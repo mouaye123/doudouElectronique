@@ -1,0 +1,51 @@
+{% load static ui %}
+<footer class="pied-site" id="pied-site">
+  <div class="de-conteneur">
+    <div class="pied-site__grille">
+      <div class="pied-site__colonne pied-site__presentation">
+        <a class="marque marque--pied" href="{% url 'accueil' %}" aria-label="{{ config_boutique.nom }} — Accueil">
+          <img class="marque__logo" src="{% static 'img/logo-white.svg' %}" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="marque__texte" aria-hidden="true">
+            <span class="marque__nom">{{ config_boutique.nom_court }}</span>
+            <span class="marque__sous">{{ config_boutique.nom_suite }}</span>
+          </span>
+        </a>
+        <p class="pied-site__signature">{{ config_boutique.signature }} en {{ config_boutique.pays }}.</p>
+        <p class="pied-site__texte">{{ config_boutique.pied_site_texte }}</p>
+      </div>
+
+      <nav class="pied-site__colonne" aria-label="Navigation du pied de page">
+        <h2 class="pied-site__titre">Navigation</h2>
+        <ul class="pied-site__liste">
+          {% for item in navigation %}
+            <li><a href="{{ item.href }}">{{ item.libelle }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <nav class="pied-site__colonne" aria-label="Catégories de produits">
+        <h2 class="pied-site__titre">Catégories</h2>
+        <ul class="pied-site__liste">
+          {% for categorie in categories %}
+            <li><a href="{{ categorie.get_absolute_url }}">{{ categorie.libelle }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <div class="pied-site__colonne">
+        <h2 class="pied-site__titre">Contact</h2>
+        <ul class="pied-site__liste pied-site__liste--contact">
+          <li>
+            <span class="pied-site__icone">{% icone_svg 'whatsapp' %}</span>
+            <a href="{{ config_boutique.whatsapp_general_url }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pied-site__bas">
+      <p class="pied-site__copyright">© {{ annee_courante }} {{ config_boutique.nom }}. Tous droits réservés.</p>
+      <p class="pied-site__credit">design by : <a href="kouadiomouaye6@gmail.com" target="_blank">Nono</a></p>
+    </div>
+  </div>
+</footer>

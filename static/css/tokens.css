@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Doudou Électronique — Design tokens
+   Seule source de vérité pour les couleurs, polices, rayons et ombres.
+   Palette : violet et blanc. Les tokens sémantiques restent dans la gamme violette.
+   ========================================================================== */
+
+:root {
+  /* --- Palette violette ------------------------------------------------- */
+  --dtech-violet: #5b21b6;
+  --dtech-violet-dark: #3b0f7a;
+  --dtech-violet-deep: #26094f;
+  --dtech-violet-hover: #4c1d95;
+  --dtech-violet-500: #7c3aed;
+  --dtech-violet-soft: #ede7fb;
+  --dtech-violet-100: #f4f0fd;
+  --dtech-violet-200: #e3daf7;
+  --dtech-violet-300: #c9b8f0;
+  --dtech-violet-400: #a78bea;
+  --dtech-tint: #faf8ff;
+  --dtech-white: #ffffff;
+  --dtech-ink: #211636;
+  --dtech-muted: #5f5675;
+  --dtech-border: #e2dcf0;
+  --dtech-border-strong: #c9bfe0;
+  --dtech-footer-text: #e9e2f8;
+  --dtech-overlay: rgba(24, 10, 48, 0.6);
+
+  /* --- Voiles et transparences dérivés du violet et du blanc ------------ */
+  --dtech-white-a10: rgba(255, 255, 255, 0.1);
+  --dtech-white-a14: rgba(255, 255, 255, 0.14);
+  --dtech-white-a20: rgba(255, 255, 255, 0.2);
+  --dtech-white-a75: rgba(255, 255, 255, 0.78);
+  --dtech-white-a97: rgba(255, 255, 255, 0.97);
+  --dtech-violet-a06: rgba(91, 33, 182, 0.06);
+  --dtech-violet-a10: rgba(91, 33, 182, 0.1);
+  --dtech-violet-a16: rgba(91, 33, 182, 0.16);
+  --dtech-violet-a24: rgba(91, 33, 182, 0.24);
+  --dtech-footer-muted: rgba(255, 255, 255, 0.82);
+
+  /* --- Tokens sémantiques (gamme violette, contrastes AA) ---------------- */
+  --dtech-success: #3b0f7a;
+  --dtech-success-bg: #ede7fb;
+  --dtech-warning: #5b21b6;
+  --dtech-warning-bg: #f4f0fd;
+  --dtech-danger: #26094f;
+  --dtech-danger-bg: #ede7fb;
+  --dtech-focus: #5b21b6;
+  --dtech-focus-on-dark: #ffffff;
+
+  /* --- Dégradés et surfaces --------------------------------------------- */
+  --dtech-gradient-hero: linear-gradient(135deg, var(--dtech-violet-dark) 0%, var(--dtech-violet) 58%, var(--dtech-violet-500) 100%);
+  --dtech-gradient-soft: linear-gradient(180deg, var(--dtech-white) 0%, var(--dtech-violet-100) 100%);
+  --dtech-header-bg: var(--dtech-white);
+  --dtech-surface: var(--dtech-white);
+  --dtech-surface-alt: var(--dtech-tint);
+
+  /* --- Typographie ------------------------------------------------------- */
+  --dtech-font-title: "Montserrat", sans-serif;
+  --dtech-font-body: "Times New Roman", Times, serif;
+
+  /* --- Rayons ------------------------------------------------------------ */
+  --dtech-radius-xs: 6px;
+  --dtech-radius-sm: 10px;
+  --dtech-radius-md: 16px;
+  --dtech-radius-lg: 24px;
+  --dtech-radius-pill: 999px;
+
+  /* --- Ombres ------------------------------------------------------------ */
+  --dtech-shadow-sm: 0 2px 8px rgba(59, 15, 122, 0.06);
+  --dtech-shadow-md: 0 10px 30px rgba(59, 15, 122, 0.1);
+  --dtech-shadow-lg: 0 22px 54px rgba(59, 15, 122, 0.16);
+  --dtech-shadow-header: 0 4px 20px rgba(59, 15, 122, 0.08);
+  --dtech-shadow-focus: 0 0 0 4px rgba(91, 33, 182, 0.22);
+  --dtech-shadow-focus-on-dark: 0 0 0 4px rgba(255, 255, 255, 0.45);
+
+  /* --- Mise en page et mouvements --------------------------------------- */
+  --dtech-container: 1240px;
+  --dtech-header-height: 72px;
+  --dtech-transition-fast: 160ms ease;
+  --dtech-transition: 240ms ease;
+  --dtech-z-header: 100;
+  --dtech-z-overlay: 200;
+  --dtech-z-offcanvas: 210;
+  --dtech-z-floating: 90;
+}

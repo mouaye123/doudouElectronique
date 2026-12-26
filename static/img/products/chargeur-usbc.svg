@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-labelledby="t">
+  <title id="t">Chargeur USB-C compact, illustration</title>
+  <rect width="600" height="600" fill="#FAF8FF"/>
+  <circle cx="300" cy="300" r="228" fill="#F4F0FD"/>
+  <rect x="434" y="120" width="58" height="58" rx="18" fill="#EDE7FB"/>
+  <circle cx="146" cy="452" r="28" fill="#E3DAF7"/>
+  <ellipse cx="300" cy="472" rx="186" ry="18" fill="#E3DAF7"/>
+  <rect x="150" y="126" width="20" height="62" rx="8" fill="#C9B8F0"/>
+  <rect x="208" y="126" width="20" height="62" rx="8" fill="#C9B8F0"/>
+  <rect x="112" y="172" width="154" height="176" rx="38" fill="#3B0F7A"/>
+  <rect x="128" y="188" width="122" height="144" rx="28" fill="#FFFFFF"/>
+  <rect x="150" y="216" width="78" height="34" rx="12" fill="#5B21B6"/>
+  <rect x="166" y="226" width="46" height="14" rx="5" fill="#C9B8F0"/>
+  <circle cx="190" cy="290" r="22" fill="#EDE7FB"/>
+  <path d="M194 274 182 293h10l-4 16 14-23h-10l2-12Z" fill="#5B21B6"/>
+  <path d="M266 280c100 0 52 128 128 128h60" fill="none" stroke="#3B0F7A" stroke-width="16" stroke-linecap="round"/>
+  <rect x="452" y="392" width="50" height="32" rx="12" fill="#211636"/>
+  <rect x="498" y="399" width="34" height="18" rx="9" fill="#C9B8F0"/>
+</svg>

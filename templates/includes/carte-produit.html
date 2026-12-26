@@ -1,0 +1,34 @@
+{% load ui %}
+<article class="carte-produit" data-produit="{{ produit.slug }}">
+  <a class="carte-produit__media" href="{{ produit.get_absolute_url }}" aria-label="Voir la fiche de {{ produit.nom }}">
+    <img src="{{ produit.image_url }}" alt="{{ produit.nom }}" width="600" height="600" loading="lazy" decoding="async">
+    <span class="carte-produit__badges">
+      {% if produit.remise %}
+        <span class="badge badge--promo" aria-label="Promotion de {{ produit.remise }} pour cent">-{{ produit.remise }} %</span>
+      {% endif %}
+      <span class="badge badge--etat">{{ produit.get_etat_display }}</span>
+    </span>
+  </a>
+  <div class="carte-produit__corps">
+    <p class="carte-produit__marque">{{ produit.marque.nom }}</p>
+    <h3 class="carte-produit__titre"><a href="{{ produit.get_absolute_url }}">{{ produit.nom }}</a></h3>
+    <div class="carte-produit__prix-ligne">
+      <span class="carte-produit__prix">{% prix produit.prix %}</span>
+      {% if produit.remise %}
+        <span class="carte-produit__ancien-prix"><span class="sr-only">Prix initial : </span>{% prix produit.prix_barre %}</span>
+      {% endif %}
+    </div>
+    <p class="carte-produit__stock {{ produit.stock_classe }}"><span class="point-statut" aria-hidden="true"></span>{{ produit.stock_libelle }}</p>
+    <div class="carte-produit__achat" data-achat data-produit="{{ produit.slug }}" data-nom="{{ produit.nom }}" data-prix="{{ produit.prix }}" data-stock="{{ produit.stock }}" data-url="{{ produit.get_absolute_url }}">
+      {% if produit.stock > 0 %}
+        <button type="button" class="btn btn-primaire btn-bloc carte-produit__commander" data-action="commander" aria-label="Commander maintenant : {{ produit.nom }}">
+          {% icone_svg 'whatsapp' %}<span>Commander maintenant</span>
+        </button>
+      {% else %}
+        <button type="button" class="btn btn-secondaire btn-bloc carte-produit__commander" disabled>
+          <span>Rupture de stock</span>
+        </button>
+      {% endif %}
+    </div>
+  </div>
+</article>
