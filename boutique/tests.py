@@ -505,11 +505,11 @@ class PagesPubliquesTests(DonneesBoutiqueMixin, TestCase):
         reponse = self.client.get('/')
         self.assertNotIn('mention_catalogue', reponse.context)
 
-    def test_entete_affiche_le_logo_d_sans_texte(self):
+    def test_entete_affiche_le_logo_complet_sans_texte(self):
         reponse = self.client.get('/')
         contenu = reponse.content.decode('utf-8')
         entete = contenu.split('<header', 1)[1].split('</header>', 1)[0]
-        self.assertIn('logo-d.png', entete)
+        self.assertIn('logo-entete.png', entete)
         self.assertNotIn('marque__texte', entete)
         self.assertNotIn('Doudou Électronique</span>', entete)
 

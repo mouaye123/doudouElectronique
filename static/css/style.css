@@ -421,10 +421,11 @@ button {
   border-radius: 14px;
 }
 
-/* Logo « D » fourni par la boutique : fond blanc fondu dans l'en-tête, sans nom écrit. */
+/* Logo complet fourni par la boutique : miniature sur fond blanc fondu dans l'en-tête. */
 .marque__logo--entete {
+  display: block;
   width: auto;
-  height: 52px;
+  height: 48px;
   border-radius: 0;
   object-fit: contain;
 }
@@ -3202,7 +3203,7 @@ body.menu-ouvert .voile-menu {
   }
 
   .marque__logo--entete {
-    height: 58px;
+    height: 60px;
   }
 
   .hero__inner {
